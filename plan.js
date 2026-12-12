@@ -1,0 +1,78 @@
+// [exercise, working sets, minimum reps, maximum reps]
+export const plan = [
+  [
+    "Upper A",
+    "Chest, back & arms",
+    [
+      [17, 3, 8, 10],
+      [50, 3, 8, 12],
+      [7, 2, 10, 12],
+      [19, 2, 8, 12],
+      [2, 2, 12, 15],
+      [3, 2, 10, 15],
+      [52, 2, 10, 15],
+    ],
+  ],
+  [
+    "Lower A",
+    "Quads, hamstrings & core",
+    [
+      [28, 3, 8, 12],
+      [49, 3, 8, 10],
+      [24, 2, 8, 10],
+      [26, 2, 10, 12],
+      [34, 2, 12, 15],
+      [1, 2, 10, 12],
+    ],
+  ],
+  [
+    "Upper B",
+    "Back, chest & shoulders",
+    [
+      [16, 3, 8, 10],
+      [23, 3, 8, 12],
+      [11, 2, 10, 14],
+      [43, 2, 12, 15],
+      [4, 2, 12, 15],
+      [51, 2, 10, 12],
+      [21, 2, 10, 12],
+    ],
+  ],
+  [
+    "Lower B",
+    "Glutes, legs & core",
+    [
+      [29, 3, 8, 10],
+      [53, 3, 10, 12],
+      [27, 2, 10, 14],
+      [0, 2, 12, 15],
+      [6, 2, 10, 15],
+      [5, 2, 10, 12],
+    ],
+  ],
+];
+export function session(index) {
+  return {
+    index,
+    started: Date.now(),
+    moves: plan[index][2].map(([id, count, lo, hi]) => ({
+      id,
+      lo,
+      hi,
+      sets: Array.from({ length: count }, () => ({
+        load: "",
+        reps: "",
+        done: false,
+      })),
+    })),
+  };
+}
+export const total = (s) => s.moves.reduce((n, m) => n + m.sets.length, 0);
+export const completed = (s) =>
+  s.moves.reduce((n, m) => n + m.sets.filter((x) => x.done).length, 0);
+export const dateKey = (d) =>
+  [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0"),
+  ].join("-");

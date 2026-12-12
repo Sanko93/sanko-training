@@ -1,0 +1,1263 @@
+{
+  "17": {
+    "name": "Machine chest press",
+    "muscles": [
+      "Chest",
+      "Triceps",
+      "Shoulders"
+    ],
+    "kit": "Chest press",
+    "cue": "Set the seat so the grips meet mid-chest. Keep your back on the pad and press forward, then return slowly.",
+    "swap": 15,
+    "video": "n8TOta_pfr4",
+    "author": "LIVESTRONG",
+    "flags": ""
+  },
+  "50": {
+    "name": "Single-arm cable row",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Handle · Mid",
+    "cue": "Face the stack with a staggered stance. Pull your elbow towards your hip without twisting.",
+    "swap": 23,
+    "video": "GWIGI5XMI0s",
+    "author": "ThriveTraining",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "7": {
+    "name": "Rope lat pulldown",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Rope · High",
+    "cue": "Kneel facing the stack. Draw your elbows down to your ribs and let your arms reach up slowly.",
+    "swap": 39,
+    "video": "doLa0SUnoHo",
+    "author": "PEAKS Lifestyle",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "19": {
+    "name": "Seated shoulder press",
+    "muscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "kit": "Dumbbells · Bench",
+    "cue": "Set the backrest almost upright. Stack wrists above elbows and press overhead without arching.",
+    "swap": 4,
+    "video": "b5JzUH8gsOg",
+    "author": "Howcast",
+    "flags": ""
+  },
+  "2": {
+    "name": "Rope face pull",
+    "muscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "kit": "Rope · Eye level",
+    "cue": "Step back until the rope is taut. Pull towards your brow, separating your hands beside your temples.",
+    "swap": 47,
+    "video": "u9TvW5bvXxE",
+    "author": "Teach PE",
+    "flags": "",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "3": {
+    "name": "Rope pushdown",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Rope · High",
+    "cue": "Keep elbows by your sides. Straighten your arms, separating the ends just past your hips.",
+    "swap": 42,
+    "video": "fvIVljEvqYY",
+    "author": "BPI Sports",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "52": {
+    "name": "Rope hammer curl",
+    "muscles": [
+      "Biceps",
+      "Forearms"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Stand tall with palms facing each other. Keep elbows close as you curl, then lower fully.",
+    "swap": 20,
+    "video": "8y2DQWWX8V4",
+    "author": "OriGym",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "28": {
+    "name": "Seated leg press",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Leg press",
+    "cue": "Place feet around shoulder width. Lower only as far as your hips stay against the pad, then drive through both feet.",
+    "swap": 30,
+    "video": "RudL2Goj6SI",
+    "author": "Fitness 19",
+    "flags": ""
+  },
+  "49": {
+    "name": "Dumbbell Romanian deadlift",
+    "muscles": [
+      "Hamstrings",
+      "Glutes"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Soften your knees and send your hips back. Keep the weights close and stand when you feel your hamstrings stretch.",
+    "swap": 53,
+    "video": "ndfZi5fDaVM",
+    "author": "Lift With Michelle - Exercise Form Tutorials",
+    "flags": ""
+  },
+  "24": {
+    "name": "Dumbbell split squat",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Plant your feet in a long stance. Lower your back knee and push up through the front foot.",
+    "swap": 25,
+    "video": "MEG6blZtUpc",
+    "author": "intosport",
+    "flags": "side"
+  },
+  "26": {
+    "name": "Lying leg curl",
+    "muscles": [
+      "Hamstrings"
+    ],
+    "kit": "Leg curl",
+    "cue": "Line up knees with the pivot and place the roller above your heels. Curl without lifting your hips.",
+    "swap": 33,
+    "video": "3h6lab4GusU",
+    "author": "Instructionalfitness",
+    "flags": ""
+  },
+  "34": {
+    "name": "Single-leg calf raise",
+    "muscles": [
+      "Calves"
+    ],
+    "kit": "Dumbbell",
+    "cue": "Hold a stable support. Rise onto the ball of one foot. Pause before lowering slowly.",
+    "swap": 54,
+    "video": "eOnsWwbY8OI",
+    "author": "FITASTIC",
+    "flags": "side"
+  },
+  "1": {
+    "name": "Pallof press",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Handle · Chest height",
+    "cue": "Stand sideways to the stack. Press the handle straight out from your sternum and resist turning.",
+    "swap": 38,
+    "video": "2h_cMboLYKc",
+    "author": "FİTRİTİM",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "16": {
+    "name": "Incline dumbbell press",
+    "muscles": [
+      "Chest",
+      "Triceps",
+      "Shoulders"
+    ],
+    "kit": "Dumbbells · Bench",
+    "cue": "Set a low incline. Lower the weights towards your upper chest and press with wrists above elbows.",
+    "swap": 17,
+    "video": "Ji5na0ZR124",
+    "author": "Testosterone Nation",
+    "flags": ""
+  },
+  "23": {
+    "name": "One-arm dumbbell row",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Dumbbell · Bench",
+    "cue": "Brace one hand on the bench. Keep your torso still and draw the weight towards your hip.",
+    "swap": 50,
+    "video": "-koP10y1qZI",
+    "author": "Howcast",
+    "flags": "side"
+  },
+  "11": {
+    "name": "Standing cable fly",
+    "muscles": [
+      "Chest"
+    ],
+    "kit": "Two handles · Mid",
+    "cue": "Step forward between the stacks. With a slight bend in your elbows, sweep your hands together at chest height.",
+    "swap": 18,
+    "video": "ABEXJrhak3s",
+    "author": "Keiser Europe",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "4": {
+    "name": "Cable lateral raise",
+    "muscles": [
+      "Shoulders"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Stand side-on and take the handle in the far hand. Raise the arm out to shoulder height without shrugging.",
+    "swap": 41,
+    "video": "FGU9j1P5L-w",
+    "author": "MyTraining App",
+    "flags": "side",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "43": {
+    "name": "Rope rear delt row",
+    "muscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "kit": "Rope · Chest height",
+    "cue": "Pull the ends towards your upper chest with elbows out. Keep shoulders away from your ears.",
+    "swap": 47,
+    "video": "eX0G5KDa-hM",
+    "author": "Michael Hermann | Performance Revolution",
+    "flags": "",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "51": {
+    "name": "Overhead rope extension",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Rope · High",
+    "cue": "Face away in a split stance and lean forward. Keep elbows beside your head and extend your arms ahead.",
+    "swap": 42,
+    "video": "mRozZKkGIfg",
+    "author": "Bodybuilding.com",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "21": {
+    "name": "Dumbbell preacher curl",
+    "muscles": [
+      "Biceps"
+    ],
+    "kit": "Dumbbells · Preacher pad",
+    "cue": "Rest both upper arms on the pad. Curl without lifting your elbows, then lower under control.",
+    "swap": 52,
+    "video": "SgsinDERFKU",
+    "author": "Vücut Geliştirme “Fitherif” Hareketleri",
+    "flags": ""
+  },
+  "29": {
+    "name": "Smith machine squat",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Smith machine",
+    "cue": "Set the stops with an empty bar first. Brace, bend hips and knees together and keep your feet planted.",
+    "swap": 30,
+    "video": "YoFT00akxjc",
+    "author": "MyTraining App",
+    "flags": ""
+  },
+  "53": {
+    "name": "Cable pull-through",
+    "muscles": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Face away and hold the rope between your legs. Hinge back, then stand tall without leaning backwards.",
+    "swap": 49,
+    "video": "fbF4_pn_0xc",
+    "author": "Live Lean TV Daily Exercises",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "27": {
+    "name": "Leg extension",
+    "muscles": [
+      "Quads"
+    ],
+    "kit": "Leg extension",
+    "cue": "Align your knees with the pivot and the pad above your ankles. Straighten your legs and lower smoothly.",
+    "swap": 24,
+    "video": "KO0-I-JAi8Q",
+    "author": "Muscle & Strength",
+    "flags": ""
+  },
+  "0": {
+    "name": "Seated hip abduction",
+    "muscles": [
+      "Glutes"
+    ],
+    "kit": "Hip machine",
+    "cue": "Set the pads outside your knees. Keep your pelvis still as you open your legs, then return slowly.",
+    "swap": 31,
+    "video": "sqXw3xVlDfk",
+    "author": "Abawi Fit",
+    "flags": ""
+  },
+  "6": {
+    "name": "Kneeling cable crunch",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Rope · High",
+    "cue": "Kneel with the rope near your temples. Bring ribs towards hips while your hands stay still.",
+    "swap": 35,
+    "video": "0KEP6A1deBE",
+    "author": "Travis Tarrant",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "5": {
+    "name": "Cable wood chop",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Handle · High",
+    "cue": "Stand sideways and guide the handle diagonally to the far hip. Let your feet pivot with your torso.",
+    "swap": 1,
+    "video": "iTmMPyDzeYA",
+    "author": "Bodybuilding.com",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "15": {
+    "name": "Flat dumbbell press",
+    "muscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "kit": "Dumbbells · Bench",
+    "cue": "Plant both feet. Lower the weights beside your chest and press back up with steady wrists.",
+    "swap": 17,
+    "video": "MvlqSLXgugY",
+    "author": "Testosterone Nation",
+    "flags": ""
+  },
+  "39": {
+    "name": "Pull-up",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Pull-up bar",
+    "cue": "Use an overhand grip and start from a controlled hang. Pull elbows down without kicking, then lower slowly.",
+    "swap": 7,
+    "video": "vw5Xmu5CIew",
+    "author": "Buff Dudes",
+    "flags": "body"
+  },
+  "47": {
+    "name": "Bent-over reverse fly",
+    "muscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Hinge forward and maintain a steady trunk. Lift both arms wide with soft elbows and lower slowly.",
+    "swap": 2,
+    "video": "1ukIlEyMbXw",
+    "author": "Fighterdiet",
+    "flags": ""
+  },
+  "42": {
+    "name": "Seated triceps extension",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Dumbbell · Bench",
+    "cue": "Grip one dumbbell securely with both hands. Bend elbows behind your head, then extend upwards.",
+    "swap": 3,
+    "video": "iHgtJiwcODo",
+    "author": "KairosRx",
+    "flags": ""
+  },
+  "20": {
+    "name": "Dumbbell hammer curl",
+    "muscles": [
+      "Biceps",
+      "Forearms"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Keep thumbs up and elbows still. Curl without rocking your torso, then lower slowly.",
+    "swap": 52,
+    "video": "0IAM2YtviQY",
+    "author": "Bodybuilding.com",
+    "flags": ""
+  },
+  "30": {
+    "name": "Dumbbell squat",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Hold the weights at your sides. Sit down between your hips with heels grounded, then stand.",
+    "swap": 28,
+    "video": "ciUS_Tqh090",
+    "author": "Testosterone Nation",
+    "flags": ""
+  },
+  "25": {
+    "name": "Dumbbell lunge",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Step forward, lower the rear knee and push back to standing. Alternate legs.",
+    "swap": 24,
+    "video": "VcU3dUr0UEE",
+    "author": "SIXSTAR Pro Nutrition",
+    "flags": "side"
+  },
+  "33": {
+    "name": "Stability ball leg curl",
+    "muscles": [
+      "Hamstrings",
+      "Glutes"
+    ],
+    "kit": "Stability ball",
+    "cue": "Lie on your back with heels on the ball. Lift hips and roll the ball towards you, then extend.",
+    "swap": 26,
+    "video": "Kk8dpH4ZPos",
+    "author": "oxygenmagazine",
+    "flags": "body"
+  },
+  "38": {
+    "name": "Dead bug",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Mat",
+    "cue": "Lie on your back with knees above hips. Keep your lower back steady and lower one heel at a time.",
+    "swap": 1,
+    "video": "4XLEnwUr1d8",
+    "author": "Bodybuilding.com",
+    "flags": "body side"
+  },
+  "18": {
+    "name": "Machine chest fly",
+    "muscles": [
+      "Chest"
+    ],
+    "kit": "Pec fly",
+    "cue": "Set handles at chest height. Bring your arms together without rounding your shoulders, then open slowly.",
+    "swap": 11,
+    "video": "z7q_HYsCQOA",
+    "author": "VIVEHealthandFitness",
+    "flags": ""
+  },
+  "41": {
+    "name": "Dumbbell lateral raise",
+    "muscles": [
+      "Shoulders"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Lift your arms slightly forward of your sides to shoulder height. Avoid swinging the weights.",
+    "swap": 4,
+    "video": "q5sNYB1Q6aM",
+    "author": "ATHLEAN-X™",
+    "flags": ""
+  },
+  "31": {
+    "name": "Sumo dumbbell squat",
+    "muscles": [
+      "Glutes",
+      "Quads",
+      "Adductors"
+    ],
+    "kit": "Dumbbell",
+    "cue": "Hold one weight between your legs in a wider stance. Let knees follow toes as you lower and stand.",
+    "swap": 30,
+    "video": "oFA7MM2g2Jg",
+    "author": "Joanna Soh",
+    "flags": ""
+  },
+  "35": {
+    "name": "Floor crunch",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Mat",
+    "cue": "Keep feet planted. Lift your shoulder blades by drawing your ribs down, then slowly release.",
+    "swap": 6,
+    "video": "Xyd_fa5zoEU",
+    "author": "LIVESTRONG",
+    "flags": "body"
+  },
+  "10": {
+    "name": "Standing cable press",
+    "muscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "kit": "Two handles · Chest height",
+    "cue": "Face away from the stacks with feet staggered. Press both handles forwards and control the return.",
+    "swap": 17,
+    "video": "RQfcHIQ41IA",
+    "author": "The Restore Clinic",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "13": {
+    "name": "Single-arm overhead extension",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Face away and bring one elbow beside your ear. Straighten the arm overhead without moving the elbow.",
+    "swap": 42,
+    "video": "nhEOaS6yFqo",
+    "author": "PowerSkulpt",
+    "flags": "side",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "45": {
+    "name": "Cable external rotation",
+    "muscles": [
+      "Shoulders"
+    ],
+    "kit": "Handle · Elbow height",
+    "cue": "Stand sideways with the far elbow tucked in at 90 degrees. Rotate your forearm out with a light load.",
+    "swap": 2,
+    "video": "Y1Bp8d2EqAE",
+    "author": "Flip Fitness",
+    "flags": "side",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "40": {
+    "name": "Chin-up",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Pull-up bar",
+    "cue": "Use an underhand grip. Pull your chest towards the bar without swinging and lower under control.",
+    "swap": 7,
+    "video": "1rquLXQD_4c",
+    "author": "moveSKILL",
+    "flags": "body"
+  },
+  "36": {
+    "name": "Decline crunch",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Decline bench",
+    "cue": "Secure your legs on a shallow incline. Curl shoulders towards your hips without pulling your neck.",
+    "swap": 35,
+    "video": "fnERlUHmsy4",
+    "author": "Musqle",
+    "flags": "body"
+  },
+  "54": {
+    "name": "Seated dumbbell calf raise",
+    "muscles": [
+      "Calves"
+    ],
+    "kit": "Dumbbells · Bench",
+    "cue": "Sit tall with feet planted and weights resting securely above your knees. Lift your heels, pause and lower.",
+    "swap": 34,
+    "video": "71lLP3aglGQ",
+    "author": "Testosterone Nation",
+    "flags": ""
+  },
+  "100": {
+    "name": "Single-arm cable curl",
+    "muscles": [
+      "Biceps"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Face the stack with your palm up. Keep your upper arm against your ribs and curl towards your shoulder. Lower without swinging.",
+    "swap": 52,
+    "video": "o4WkekCPNQs",
+    "author": "Rachel Scheer",
+    "flags": "side",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "101": {
+    "name": "Behind-the-body cable curl",
+    "muscles": [
+      "Biceps"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Face away and take a small step forward. Keep your elbow just behind your hip as you curl. Shorten the reach if your shoulder pulls.",
+    "swap": 100,
+    "video": "6TvtR2N9_eg",
+    "author": "Chris Gates Fitness",
+    "flags": "side",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "102": {
+    "name": "Straight-arm rope pulldown",
+    "muscles": [
+      "Back"
+    ],
+    "kit": "Rope · High",
+    "cue": "Take a small step back and hinge slightly. Keep a soft bend in your elbows as you sweep the rope down to your thighs.",
+    "swap": 7,
+    "video": "iyJ15x6yMEw",
+    "author": "OPEX Fitness",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "103": {
+    "name": "Half-kneeling lat pulldown",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Handle · High",
+    "cue": "Kneel on the working side with your other foot planted. Pull your elbow towards your hip without leaning back. Reach up under control.",
+    "swap": 7,
+    "video": "y1dNSay7Kwk",
+    "author": "MattLeeFit",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "104": {
+    "name": "Standing two-handle row",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Two handles · Mid",
+    "cue": "Face both stacks with one foot forward. Set the pulleys near your lower ribs. Pull the handles back together without rocking.",
+    "swap": 50,
+    "video": "PCOd0OoBSD4",
+    "author": "Functional Fitness VA",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "105": {
+    "name": "Seated rope row",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Sit facing the low cable with knees slightly bent. Sit tall and draw the rope ends towards your waist. Keep your torso still.",
+    "swap": 104,
+    "video": "mrjFwU3dlCs",
+    "author": "OPEX Fitness",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "106": {
+    "name": "Rope front raise",
+    "muscles": [
+      "Shoulders"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Face away with the rope between your legs. With soft elbows, lift both ends in front to shoulder height. Lower without leaning back.",
+    "swap": 4,
+    "video": "Ix8Cx5LjG3c",
+    "author": "Train With Cuz",
+    "flags": "",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "107": {
+    "name": "Rope squat",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Face the stack and hold the rope close to your chest. Keep both heels down as you bend your hips and knees. Stand without pulling with your arms.",
+    "swap": 30,
+    "video": "VdWQ6Dn-o2k",
+    "author": "Live Lean TV Daily Exercises",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "108": {
+    "name": "Cable reverse lunge",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Face the pulley with the handle close to your body. Step one foot back, lower your rear knee and push through the planted foot to return.",
+    "swap": 24,
+    "video": "bo7BlmKZ47E",
+    "author": "SET FOR SET",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "111": {
+    "name": "Cable split squat",
+    "muscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Set a long staggered stance facing the pulley. Keep tension on the handle as you lower straight down and stand through your front foot.",
+    "swap": 24,
+    "video": "Rg6uPuVu3IU",
+    "author": "The Sustainable Training Method",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "112": {
+    "name": "Cable lateral lunge",
+    "muscles": [
+      "Glutes",
+      "Quads",
+      "Adductors"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Hold the handle near your chest with both hands. Step out to one side and sit back over that hip. Push off that foot to return.",
+    "swap": 31,
+    "video": "QW6QWmgh4SQ",
+    "author": "SET FOR SET",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "113": {
+    "name": "Single-arm cable press",
+    "muscles": [
+      "Chest",
+      "Triceps",
+      "Core"
+    ],
+    "kit": "Handle · Chest height",
+    "cue": "Face away with the opposite foot forward. Press from beside your chest and keep both hips facing ahead. Control the return.",
+    "swap": 10,
+    "video": "8j_BuK6REjo",
+    "author": "OriGym",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "114": {
+    "name": "Low-to-high cable fly",
+    "muscles": [
+      "Chest",
+      "Shoulders"
+    ],
+    "kit": "Two handles · Low",
+    "cue": "Step between the pulleys with palms facing in. Sweep up and in towards your upper chest. Keep your elbows slightly bent throughout.",
+    "swap": 11,
+    "video": "ua6cX6lz9JI",
+    "author": "Osamoje",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "115": {
+    "name": "High-to-low cable fly",
+    "muscles": [
+      "Chest"
+    ],
+    "kit": "Two handles · High",
+    "cue": "Take a staggered stance just ahead of the stacks. Sweep the handles down and together in front of your lower chest. Open only as far as comfortable.",
+    "swap": 11,
+    "video": "Rwz69lvgJys",
+    "author": "Live Lean TV Daily Exercises",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "116": {
+    "name": "Incline cable fly",
+    "muscles": [
+      "Chest"
+    ],
+    "kit": "Two handles · Low",
+    "cue": "Centre a low incline bench between the stacks. With your back supported, bring the handles together above your chest in a wide arc.",
+    "swap": 114,
+    "video": "ux1Q0wojXUU",
+    "author": "Jack Cooper",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "117": {
+    "name": "Incline cable press",
+    "muscles": [
+      "Chest",
+      "Triceps",
+      "Shoulders"
+    ],
+    "kit": "Two handles · Low",
+    "cue": "Centre an incline bench between the stacks. Bring the handles beside your upper chest. Press up and in with wrists above elbows.",
+    "swap": 16,
+    "video": "chvZZIWje0M",
+    "author": "OriGym",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "118": {
+    "name": "Reverse cable fly",
+    "muscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "kit": "Two handles · Shoulder height",
+    "cue": "Face the stacks and hold the opposite handles with crossed cables. Sweep your arms out wide without lifting your shoulders.",
+    "swap": 47,
+    "video": "ATSjVXoOgVg",
+    "author": "OriGym",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "119": {
+    "name": "Cable shoulder press",
+    "muscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "kit": "Two handles · Low",
+    "cue": "Face away from the pulleys. Start with the handles at shoulder height. Brace and press overhead, keeping your ribs down.",
+    "swap": 19,
+    "video": "Zy1dc-20Uik",
+    "author": "OriGym",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "120": {
+    "name": "Single-arm front raise",
+    "muscles": [
+      "Shoulders"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Face away from the stack with the handle beside your thigh. Raise your arm in front to shoulder height, then lower without rocking.",
+    "swap": 106,
+    "video": "acozHQv1JLk",
+    "author": "OPEX Fitness",
+    "flags": "side",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "121": {
+    "name": "Cable Y raise",
+    "muscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "kit": "Two handles · Low",
+    "cue": "Face the stacks with the opposite handles in each hand. Reach up and out into a Y with thumbs high. Use a light load and keep your ribs down.",
+    "swap": 4,
+    "video": "iL1PTVYPckc",
+    "author": "MenoMojo",
+    "flags": "",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "122": {
+    "name": "Cable internal rotation",
+    "muscles": [
+      "Shoulders"
+    ],
+    "kit": "Handle · Elbow height",
+    "cue": "Stand sideways with the handle in your nearer hand. Tuck your bent elbow against your side and bring your forearm towards your stomach. Use a light setting.",
+    "swap": 45,
+    "video": "W9IZYEScS3g",
+    "author": "Physical Therapy First",
+    "flags": "side",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "123": {
+    "name": "Single-arm pushdown",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Handle · High",
+    "cue": "Keep the working elbow close to your body and palm down. Straighten the arm to bring the handle beside your hip. Bend the elbow slowly to reset.",
+    "swap": 3,
+    "video": "FSD-tbnEX2k",
+    "author": "OriGym",
+    "flags": "side",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "124": {
+    "name": "Cable triceps kickback",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Hinge forwards with the working elbow beside your ribs. Keep the upper arm still and extend the handle behind you. Return without dropping your elbow.",
+    "swap": 123,
+    "video": "ZvF4Oi_6Vtg",
+    "author": "Live Lean TV Daily Exercises",
+    "flags": "side",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "125": {
+    "name": "High cable curl",
+    "muscles": [
+      "Biceps"
+    ],
+    "kit": "Two handles · High",
+    "cue": "Stand between the stacks with arms open at shoulder height. Curl the handles towards your ears while keeping your elbows steady.",
+    "swap": 100,
+    "video": "grFE5bhFmiQ",
+    "author": "THE HUNGRY ELITE ",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "126": {
+    "name": "Low-to-high wood chop",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Hold one handle with both hands near the pulley-side hip. Turn through your hips and reach towards the opposite shoulder. Allow your feet to pivot.",
+    "swap": 5,
+    "video": "8OZImYISmSg",
+    "author": "Modern Athlete Strength Systems",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "128": {
+    "name": "Cable side bend",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Stand side-on and hold the handle in your nearer hand. Bend a little towards the stack, then use the opposite side of your waist to stand upright.",
+    "swap": 1,
+    "video": "GIDwdm_xz9I",
+    "author": "Pike Fitness",
+    "flags": "side",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "129": {
+    "name": "Standing cable rotation",
+    "muscles": [
+      "Core"
+    ],
+    "kit": "Handle · Chest height",
+    "cue": "Stand side-on with both hands on the handle and arms extended. Turn your hips and chest together away from the stack. Pivot your feet and return smoothly.",
+    "swap": 5,
+    "video": "61ara6KJdrU",
+    "author": "Live Lean TV Daily Exercises",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "132": {
+    "name": "Low-pulley rope extension",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Face away with the rope behind your head. Keep your elbows pointing up as you straighten your arms. Lower the ends slowly behind your head.",
+    "swap": 51,
+    "video": "9Ark9S11uXw",
+    "author": "Andrew Kwong (DeltaBolic)",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "133": {
+    "name": "Two-handle cable shrug",
+    "muscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "kit": "Two handles · Low",
+    "cue": "Stand between the stacks with arms straight. Lift your shoulders towards your ears, pause briefly and lower without rolling them.",
+    "swap": 48,
+    "video": "P0fRNKw61iQ",
+    "author": "Hayden Steele",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "136": {
+    "name": "Rope deadlift",
+    "muscles": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Face the low pulley and hold the rope in front of your thighs. Bend your knees and hinge back. Push through both feet and stand tall with straight arms.",
+    "swap": 49,
+    "video": "sF_le9F00oE",
+    "author": "Sci-Unison Fitness and Team SUF",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "137": {
+    "name": "Cable squat to row",
+    "muscles": [
+      "Quads",
+      "Glutes",
+      "Back"
+    ],
+    "kit": "Two handles · Mid",
+    "cue": "Face the stacks with arms extended. Squat down and stand back up. Once upright, pull the handles to your ribs and extend your arms for the next rep.",
+    "swap": 107,
+    "video": "DeUvPhI9JHw",
+    "author": "BodyWork",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "138": {
+    "name": "Kneeling two-handle pulldown",
+    "muscles": [
+      "Back",
+      "Biceps"
+    ],
+    "kit": "Two handles · High",
+    "cue": "Kneel between the stacks with one handle in each hand. Draw your elbows down towards your sides. Stay upright as your arms extend again.",
+    "swap": 103,
+    "video": "exybEy3U4zk",
+    "author": "Fitway - Workout Trainer",
+    "flags": "",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "139": {
+    "name": "Underhand cable pushdown",
+    "muscles": [
+      "Triceps"
+    ],
+    "kit": "Handle · High",
+    "cue": "Hold the handle palm up. With your elbow fixed by your ribs, straighten the arm towards your thigh. Keep the wrist straight and the load light.",
+    "swap": 123,
+    "video": "T-VqDSPFnOI",
+    "author": "Horton Barbell",
+    "flags": "side",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "141": {
+    "name": "Single-arm reverse fly",
+    "muscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "kit": "Handle · Shoulder height",
+    "cue": "Stand side-on with the handle in the far hand. Open your arm out from across your chest while keeping your torso still. Stop in line with your shoulder.",
+    "swap": 118,
+    "video": "tt9EmQRyLys",
+    "author": "Rachel Gregory",
+    "flags": "side",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "142": {
+    "name": "Single-arm cable shoulder press",
+    "muscles": [
+      "Shoulders",
+      "Triceps",
+      "Core"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Face away in a staggered stance. Begin with the handle beside your shoulder. Press overhead without leaning sideways and return slowly.",
+    "swap": 119,
+    "video": "46-eb9G5z00",
+    "author": "Red Dot Fitness",
+    "flags": "side",
+    "range": [
+      8,
+      10
+    ]
+  },
+  "143": {
+    "name": "Rope upright row",
+    "muscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "kit": "Rope · Low",
+    "cue": "Face the low pulley and hold the ends in front of your thighs. Guide the elbows out and up below shoulder height. Stay in a comfortable range.",
+    "swap": 4,
+    "video": "bJAp1MlU-48",
+    "author": "Kelly Mac Mobility",
+    "flags": "",
+    "range": [
+      10,
+      12
+    ]
+  },
+  "144": {
+    "name": "Single-leg cable calf raise",
+    "muscles": [
+      "Calves"
+    ],
+    "kit": "Handle · Low",
+    "cue": "Stand beside the low pulley holding a stable support with your free hand. Keep your working knee softly straight. Rise onto the ball of your foot and lower slowly.",
+    "swap": 34,
+    "video": "epF7bNRSa-U",
+    "author": "ThriveTraining",
+    "flags": "side",
+    "range": [
+      12,
+      15
+    ]
+  },
+  "48": {
+    "name": "Dumbbell shrug",
+    "muscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "kit": "Dumbbells",
+    "cue": "Hold the weights at your sides. Lift your shoulders straight up, then lower slowly with your arms relaxed.",
+    "swap": 133,
+    "video": "JEnhFC1AtHw",
+    "author": "BPI Sports",
+    "flags": ""
+  }
+}

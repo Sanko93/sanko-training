@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sanko">
+    <meta name="theme-color" content="#ffffff" />
+    <title>Sanko • Training log</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="icon-192.png" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="brand" data-act="home"><i></i>SANKO</button>
+        <nav></nav>
+        <button
+          class="avatar"
+          aria-label="Settings and backup"
+          data-act="settings"
+        >ST</button>
+      </div>
+    </header>
+    <div id="rest" hidden></div>
+    <main class="wrap"></main>
+    <div id="toast" role="status"></div>
+    <dialog aria-labelledby="title"></dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
