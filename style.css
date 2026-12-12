@@ -1888,3 +1888,40 @@ header { padding-top: env(safe-area-inset-top); }
   .people button { font-size: .83rem; padding-inline: clamp(7px, 2.7vw, 14px); }
   .bar .avatar { width: 38px; }
 }
+
+.moveTrack { margin-top: 14px; font-size: .9rem; }
+.stamps { display:flex; flex-wrap:wrap; gap: clamp(3px,1vw,8px); margin: 8px 0; }
+.stamps > * {
+  flex: 1 1 32px;
+  max-width: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: .95rem;
+  min-height: 44px;
+  background: #e8eae4;
+  color: #53574f;
+}
+.stamps .earned { background: var(--lime); color: #151614; }
+.stamps svg { stroke-width: 3; }
+.training .block { scroll-margin-top: 88px; }
+.training .cleared { border-color: #97ac5e; }
+.moveEnd:not([hidden]), .moveEnd strong, .challenge > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.moveEnd:not([hidden]) { border-top: 1px solid var(--line); font-size: .87rem; }
+.moveEnd strong svg { background: var(--lime); border-radius: 50%; padding: 3px; }
+.challenge { background:#171816; color:white; border-radius: 17px; padding: 18px; margin-top: 16px; }
+.challenge strong { font: italic 700 1.65rem/1.1 Barlow,sans-serif; text-transform: uppercase; }
+.challenge b { color:var(--lime); white-space:nowrap; }
+.challenge .stamps { margin: 14px 0; }
+.challenge .stamps > :not(.earned) { background:#343731; color:#cdd1c8; }
+.challenge small { display:block; color:#d9dcd6; }
+@media (prefers-reduced-motion: no-preference) {
+  .moveTrack .earned { animation: stamp .2s ease-out; }
+  @keyframes stamp { from {transform: scale(.9)} to {transform:scale(1)} }
+}
+#toast { pointer-events: none; }

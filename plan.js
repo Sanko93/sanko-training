@@ -6,8 +6,8 @@ export const plan = [
     [
       [17, 3, 8, 10],
       [50, 3, 8, 12],
-      [7, 2, 10, 12],
-      [19, 2, 8, 12],
+      [103, 2, 10, 12],
+      [145, 2, 8, 12],
       [2, 2, 12, 15],
       [3, 2, 10, 15],
       [52, 2, 10, 15],
@@ -29,8 +29,8 @@ export const plan = [
     "Upper B",
     "Back, chest & shoulders",
     [
-      [16, 3, 8, 10],
-      [23, 3, 8, 12],
+      [17, 3, 10, 12],
+      [104, 3, 8, 12],
       [11, 2, 10, 14],
       [43, 2, 12, 15],
       [4, 2, 12, 15],
@@ -111,4 +111,11 @@ export function weightHistory(history, id, unit) {
   }
   const usual = [...counts].sort((a,b) => b[1] - a[1])[0]?.[0];
   return {sessions, usual};
+}
+
+export const moveDone = m => m.sets.length > 0 && m.sets.every(x => x.done);
+export const liftDone = s => !s.runId && s.moves.length > 0 && s.moves.every(moveDone);
+export function stampCard(history) {
+  const count = history.filter(liftDone).length;
+  return { count, round: Math.ceil(count / 7) || 1, stamps: count ? (count - 1) % 7 + 1 : 0 };
 }

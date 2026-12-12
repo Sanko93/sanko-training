@@ -17,7 +17,7 @@ import {
   setDays,
 } from "./schedule.js";
 import icons from "./icons.js";
-import { weightHistory, planFor, session as createSession, total, completed, dateKey } from "./plan.js";
+import { moveDone, liftDone, stampCard, weightHistory, planFor, session as createSession, total, completed, dateKey } from "./plan.js";
 const phoneBuild = document.querySelector('link[rel="manifest"]');
 function phoneStatus() {
   if (!phoneBuild) return "";
@@ -428,7 +428,7 @@ function focusDay(day) {
   go("home");
 }
 function library() {
-  main.innerHTML = `<h1>Exercise library</h1>${db.active ? btn("resume", "Resume " + sessionName(db.active) + icon("arrow-right"), "resume") : ""}<div class="filters"><label>${icon("search")}<input id="query" type="search" aria-label="Search exercises" placeholder="Search exercises" value="${esc(query)}"></label><select aria-label="Muscle group" id="group"><option value="">All muscles</option>${options([...new Set(Object.values(ex).flatMap((e) => e.muscles))].sort(), group)}</select><select aria-label="Equipment" id="equipment"><option value="">All equipment</option>${options(["Cable station", "Rope", "Handles", "Dumbbells", "Machines", "Bodyweight"], equipment)}</select></div><div id="results"></div>`;
+  main.innerHTML = `<h1>Exercise library</h1>${db.active ? btn("resume", "Resume " + sessionName(db.active) + icon("arrow-right"), "resume") : ""}<div class="filters"><label>${icon("search")}<input id="query" type="search" aria-label="Search exercises" placeholder="Search exercises" value="${esc(query)}"></label><select aria-label="Muscle group" id="group"><option value="">All muscles</option>${options([...new Set(Object.values(ex).flatMap((e) => e.muscles))].sort(), group)}</select><select aria-label="Equipment" id="equipment"><option value="">All equipment</option>${options(["Cable station", "Rope", "Handles", "Dumbbells", "Barbells", "Machines", "Bodyweight"], equipment)}</select></div><div id="results"></div>`;
   $("#query").oninput = (e) => {
     query = e.target.value;
     results();
@@ -453,7 +453,7 @@ function results() {
             ? "Bodyweight"
             : e.kit.includes("Dumbbell")
               ? "Dumbbells"
-              : "Machines";
+              : e.kit === "Fixed barbell" ? "Barbells" : "Machines";
       return (
         (!group || e.muscles.includes(group)) &&
         kit.includes(equipment) &&
@@ -655,18 +655,51 @@ function myWeights() {
   return `<details class="weights"><summary>My weights</summary>
     <p>${rows ? "Your most frequent weight across the last five workouts for each exercise. Ties use the most recent set. Tap an exercise to see your sets." : "Enter your weight and reps, check the set and save your workout. Your weights will appear here."}</p>${rows}</details>`;
 }
+function challenge() {
+  if (jenny) return "";
+  const {count, round, stamps} = stampCard(db.history);
+  const win = stamps === 7;
+  return `<section class="challenge" aria-label="Seven workout challenge">
+    <div><strong>${win ? "Seven in the bag!" : "Urban 7 challenge"}</strong><b>${stamps} / 7</b></div>
+    <div class="stamps" aria-hidden="true">${Array.from({length:7}, (_,i) =>
+      `<span class="${i < stamps ? "earned" : ""}">${i < stamps ? icon("check") : i+1}</span>`).join("")}</div>
+    <small>${win ? `Round ${round} complete. Next lift starts a new card.` :
+      "One stamp per saved strength workout with every set checked."}</small>
+    ${round > 1 ? `<small>${count} complete workouts · Round ${round}</small>` : ""}
+  </section>`;
+}
+function trackMoves(s) {
+  if (jenny) return;
+  const n = s.moves.filter(moveDone).length;
+  $("#moveCount").textContent = n === s.moves.length ? "All exercises complete" : n + " of " + s.moves.length + " exercises complete";
+  const blocks = main.querySelectorAll(".block");
+  const next = s.moves.findIndex(m => !moveDone(m));
+  s.moves.forEach((m,i) => {
+    const done = moveDone(m);
+    const jump = main.querySelector('[data-act="jump:' + i + '"]');
+    jump.classList.toggle("earned",done);
+    jump.innerHTML = done ? icon("check") : i + 1;
+    jump.setAttribute("aria-label", ex[m.id].name + (done ? ", complete" : ", unfinished"));
+    blocks[i].classList.toggle("cleared",done);
+    const status = blocks[i].querySelector(".moveEnd");
+    status.hidden = !done;
+    status.innerHTML = !done ? "" : `<strong>${icon("check")} Complete</strong>` +
+      (next < 0 ? btn("finish","Finish workout","text") : btn("jump:" + next,"Next exercise " + icon("arrow-right"),"text"));
+  });
+}
 function workout() {
   const s = db.active;
-  main.innerHTML = `<div class="log training"><div class="section"><h1>${sessionName(s)}</h1>${btn("finish", "Finish workout", "dark")}</div><div class="progress"><span id="count"></span>${btn("timer:90", icon("timer") + " Rest timer", "text")}</div><progress max="${total(s)}" value="${completed(s)}"></progress>
- <details><summary>Warm-up & weight guide</summary><p>Start with 5–8 minutes of easy cardio and lighter practice sets. Log the weight per dumbbell or stack. For single-sided moves, record one set after both sides.</p>${btn("guide", "Progression guide", "text")}</details>
+  main.innerHTML = `<div class="log training"><div class="section"><h1>${sessionName(s)}</h1>${btn("finish", "Finish workout", "dark")}</div><div class="progress"><span id="count"></span>${btn("timer:90", icon("timer") + " Rest timer", "text")}</div><progress aria-label="Sets checked" max="${total(s)}" value="${completed(s)}"></progress>
+ ${jenny ? "" : `<section class="moveTrack"><strong id="moveCount" role="status"></strong><div class="stamps">${s.moves.map((m,i)=>btn("jump:"+i, String(i+1))).join("")}</div></section>`}
+ <details><summary>Warm-up & weight guide</summary><p>Start with 5–8 minutes of easy cardio and lighter practice sets. Log the weight per dumbbell or stack. For a fixed bar, log its total weight. For single-sided moves, record one set after both sides.</p>${btn("guide", "Progression guide", "text")}</details>
  ${s.moves
    .map((m, j) => {
      const e = ex[m.id];
-     const loadLabel = body(e) ? "Load" : s.unit + (/^Dumbbell/.test(e.kit) ? " each" : cable(e) ? " / stack" : "");
+     const loadLabel = body(e) ? "Load" : s.unit + (/^Dumbbell/.test(e.kit) ? " each" : cable(e) ? " / stack" : e.kit === "Fixed barbell" ? " total" : "");
      return `<section class="block">${row(m.id, j, m)}<div class="pad"><p>${e.kit} · ${e.cue}</p>${weightHint(m,j,s.unit)}
  <div class="set labels"><span>Set</span><span>${loadLabel}</span><span>Reps${side(e)}</span><span>Done</span></div>
  ${m.sets.map((x, k) => `${k ? btn("copySet:" + j + ":" + k, icon("repeat-2") + " Copy previous set", "copySet") : ""}<div class="set ${x.done ? "done" : ""}" data-pos="${j}:${k}"><b>${k + 1}</b>${body(e) ? "<span>Body</span>" : field("load", j, k, x, e)}${field("reps", j, k, x, e)}${btn("check:" + j + ":" + k, icon("check"), "square", "Toggle set " + (k + 1) + " of " + e.name)}</div>`).join("")}
- ${btn("more:" + j, icon("plus") + " Add set", "text")}</div></section>`;
+ ${btn("more:" + j, icon("plus") + " Add set", "text")}${jenny ? "" : '<div class="moveEnd" hidden></div>'}</div></section>`;
    })
    .join("")}
  ${btn("library", "Add exercise " + icon("plus"), "dark")} ${btn("finish", "Finish workout", "dark")} ${btn("discard", "Discard session", "text")}</div>`;
@@ -688,6 +721,7 @@ function update() {
   syncCopyButtons();
   $("#count").textContent = completed(s) + " of " + total(s) + " sets";
   $("progress").value = completed(s);
+  trackMoves(s);
 }
 const runDuration = (id) => lengthOf(id) / 60 + " min";
 function pattern(id) {
@@ -956,12 +990,12 @@ function runAction(act, a) {
 }
 
 function historyView() {
-  main.innerHTML = `<div class="log"><h1>History</h1>${myWeights()}${week()}${breakdown()}${
+  main.innerHTML = `<div class="log"><h1>History</h1>${challenge()}${myWeights()}${week()}${breakdown()}${
     db.history
       .map((s) =>
         s.runId
           ? runHistory(s)
-          : `<details class="past"><summary>${date(s.end)} · ${sessionName(s)} · ${completed(s)}/${total(s)} sets</summary>${s.moves
+          : `<details class="past"><summary>${date(s.end)} · ${sessionName(s)} · ${completed(s)}/${total(s)} sets${!jenny && liftDone(s) ? " · ✓ Complete" : ""}</summary>${s.moves
               .filter((m) => m.sets.some((x) => x.done))
               .map(
                 (m) =>
@@ -1285,6 +1319,12 @@ document.addEventListener("click", ({ target: t }) => {
       dialog.close();
       render();
       break;
+    case "jump": {
+      const block = main.querySelectorAll(".block")[j];
+      block.scrollIntoView({block:"start"});
+      block.querySelector(".info").focus({preventScroll:true});
+      break;
+    }
     case "check": {
       const m = s.moves[j],
         x = m.sets[k],
@@ -1306,9 +1346,15 @@ document.addEventListener("click", ({ target: t }) => {
       b.setAttribute("aria-pressed", String(x.done));
       r.classList.toggle("done", x.done);
       r.querySelectorAll("input").forEach((i) => (i.disabled = x.done));
-      save();
+      if (!jenny && liftDone(s)) db.until = 0;
+      const recorded = save();
       tick();
       update();
+      if (!jenny && recorded && moveDone(m)) {
+        if (liftDone(s)) {
+          notify("All sets checked. Finish to collect your stamp.");
+        } else notify(ex[m.id].name + " complete · " + s.moves.filter(moveDone).length + "/" + s.moves.length);
+      }
       break;
     }
     case "fillLoad": {
@@ -1377,7 +1423,8 @@ document.addEventListener("click", ({ target: t }) => {
     case "finish":
       if (!completed(s)) return notify("Check off a set first.");
       sheet(
-        "Save this workout?",
+        !jenny && liftDone(s) ? "Every set done!" : "Save this workout?",
+        !jenny && liftDone(s) ? `<p>${sessionName(s)} · ${completed(s)} sets. Save to earn stamp ${stampCard([s,...db.history]).stamps} of 7.</p>${btn("commit","Save workout & collect stamp","lime")} ${btn("close","Keep training","text")}` :
         `<p>${completed(s)} of ${total(s)} sets complete. Only checked sets will count. Your log uses today’s date. Your weekly schedule stays in place.</p>${btn("commit", "Save workout", "lime")} ${btn("close", "Keep training", "text")}`,
       );
       break;
@@ -1403,7 +1450,10 @@ document.addEventListener("click", ({ target: t }) => {
       const stored = save();
       tick();
       go(act === "commit" ? "history" : "home");
-      if (stored && act === "commit" && db.banter !== false) {
+      if (stored && act === "commit" && !jenny && liftDone(s)) {
+        const {stamps} = stampCard(db.history);
+        notify(stamps === 7 ? "Urban 7 challenge complete!" : "Stamp earned · " + stamps + " of 7");
+      } else if (stored && act === "commit" && db.banter !== false) {
         const rope = s.moves.some(m => ex[m.id].kit.startsWith("Rope") && m.sets.some(x => x.done));
         notify(rope ? `Logged. You know the ropes, ${person}.` :
           !s.label && (jenny || s.index % 2) ? "Logged. Good luck with the stairs." :

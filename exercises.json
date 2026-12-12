@@ -685,8 +685,8 @@
       "Biceps"
     ],
     "kit": "Handle · High",
-    "cue": "Kneel on the working side with your other foot planted. Pull your elbow towards your hip without leaning back. Reach up under control.",
-    "swap": 7,
+    "cue": "Use one D-handle on the highest setting. Half-kneel a little back from the stack, working knee down. Check you can reach up fully without the clip coming near your head. Pull your elbow towards your hip. If space is tight, swap for a row.",
+    "swap": 104,
     "video": "y1dNSay7Kwk",
     "author": "MattLeeFit",
     "flags": "side",
@@ -1258,6 +1258,19 @@
     "swap": 133,
     "video": "JEnhFC1AtHw",
     "author": "BPI Sports",
+    "flags": ""
+  },
+  "145": {
+    "name": "Standing barbell shoulder press",
+    "muscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "kit": "Fixed barbell",
+    "cue": "Choose a bar you can comfortably bring to shoulder height. Brace, press straight up without leaning back, then lower to the front of your shoulders. Log the total printed on the bar.",
+    "swap": 119,
+    "video": "2yjwXTZQDDI",
+    "author": "ScottHermanFitness",
     "flags": ""
   }
 }
