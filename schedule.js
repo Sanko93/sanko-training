@@ -1,4 +1,4 @@
-import { dateKey, plan } from "./plan.js";
+import { dateKey, planFor } from "./plan.js";
 export const names = [
   "Monday",
   "Tuesday",
@@ -24,7 +24,7 @@ export function slots(db, d) {
   const start = monday(d),
     key = dateKey(start);
   const rule = (db.schedules || []).find((r) => r.from <= key);
-  const days = rule?.days || defaultDays;
+  const days = rule?.days || (db.profile === "jenny" ? [0, 2, 4] : defaultDays);
   const weeks = rule
     ? (ordinal(start) - ordinal(new Date(rule.from + "T12:00:00"))) / 7
     : 0;
@@ -32,7 +32,7 @@ export function slots(db, d) {
     const position = days.indexOf(i);
     return position === -1
       ? null
-      : (position + weeks * days.length + (rule?.first || 0)) % plan.length;
+      : (position + weeks * days.length + (rule?.first || 0)) % planFor(db).length;
   });
 }
 export function schedule(db, d) {
@@ -70,7 +70,7 @@ export function nextLift(db, after) {
 export function setDays(db, days, now) {
   const from = dateKey(monday(now));
   const first =
-    days.length === 3
+    days.length < planFor(db).length
       ? (slots(db, now).find((index) => index !== null) ?? 0)
       : 0;
   db.schedules = [

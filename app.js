@@ -4,7 +4,7 @@ import {
   position,
   scheduledRun,
   runs,
-  defaultRunDays,
+  runsFor,
 } from "./running.js";
 import {
   names,
@@ -17,7 +17,7 @@ import {
   setDays,
 } from "./schedule.js";
 import icons from "./icons.js";
-import { weightHistory, plan, session, total, completed, dateKey } from "./plan.js";
+import { weightHistory, planFor, session as createSession, total, completed, dateKey } from "./plan.js";
 const phoneBuild = document.querySelector('link[rel="manifest"]');
 function phoneStatus() {
   if (!phoneBuild) return "";
@@ -55,13 +55,23 @@ const esc = (s) =>
     .replaceAll('"', "&quot;");
 const btn = (action, label, cls = "", aria = "") =>
   `<button class="${cls}" data-act="${action}" ${aria ? 'aria-label="' + esc(aria) + '"' : ""}>${label}</button>`;
-const key = "sanko-log-v1";
+const profileKey = "urban7-profile";
+const jenny = localStorage.getItem(profileKey) === "jenny";
+const person = jenny ? "Jenny" : "Sanko";
+const key = jenny ? "urban7-jenny-v1" : "sanko-log-v1";
 let db = JSON.parse(localStorage.getItem(key) || "null") || {
   history: [],
   next: 0,
   unit: "kg",
   active: null,
 };
+db.profile = person.toLowerCase();
+const plan = planFor(db);
+const session = index => createSession(index, plan);
+const defaultRunDays = runsFor(db);
+for (const button of document.querySelectorAll(".people button")) {
+  button.setAttribute("aria-pressed", String(button.dataset.act === "profile:" + db.profile));
+}
 const hashes = {
   cardio: "#treadmill",
   station: "#cables",
@@ -261,19 +271,19 @@ function weekly() {
   main.innerHTML = `<div class="planner"><div class="planTitle"><h1>Weekly plan</h1>${btn("editDays", icon("settings-2") + " Edit days", "dark")}</div>
  <div class="weekControls">${btn("shift:-1", icon("arrow-left"), "square", "Previous week")}${btn("thisWeek", `<strong>${range(w)}</strong><small>${weekOffset ? "Return to this week" : "This week"}</small>`, "rangeButton")}${btn("shift:1", icon("arrow-right"), "square", "Next week")}</div>
  <div class="weekSwitch"><button data-act="daysMode" aria-pressed="${!muscleMode}">Days</button><button data-act="musclesMode" aria-pressed="${muscleMode}">Muscle groups</button></div>
- <div class="planGrid ${muscleMode ? "showMuscles" : ""}"><section class="weekCard"><div class="planProgress">${progressText(w)}<span>${w.count === 3 ? "3-day rotation" : "4-day split"}</span></div>${roster(w)}<div class="runLink">${btn("cardio", icon("activity") + " Treadmill", "text")}${btn("runDays", "Edit runs", "text")}</div></section>
+ <div class="planGrid ${muscleMode ? "showMuscles" : ""}"><section class="weekCard"><div class="planProgress">${progressText(w)}<span>${jenny ? "3-day full body" : w.count === 3 ? "3-day rotation" : "4-day split"}</span></div>${roster(w)}<div class="runLink">${btn("cardio", icon("activity") + " Treadmill", "text")}${btn("runDays", "Edit runs", "text")}</div></section>
  <div>${muscleList(w)}${btn("guide", "Training & recovery guide " + icon("chevron-right"), "choice")}</div></div></div>`;
 }
 function editDays() {
   const current = slots(db, new Date());
   sheet(
     "Training days",
-    `<p>Choose three or four days. The schedule repeats from this week. Your saved workouts stay in History.</p><div class="dayChoices">${names.map((name, i) => `<label><input type="checkbox" value="${i}" ${current[i] !== null ? "checked" : ""}>${name}<span></span></label>`).join("")}</div><p id="hint" role="status"></p>${btn("saveDays", "Save schedule", "lime")} ${btn("close", "Cancel", "text")}`,
+    `<p>Choose ${jenny ? "three days, ideally with a day between lifts" : "three or four days"}. The schedule repeats from this week. Your saved workouts stay in History.</p><div class="dayChoices">${names.map((name, i) => `<label><input type="checkbox" value="${i}" ${current[i] !== null ? "checked" : ""}>${name}<span></span></label>`).join("")}</div><p id="hint" role="status"></p>${btn("saveDays", "Save schedule", "lime")} ${btn("close", "Cancel", "text")}`,
   );
   const updateChoices = () => {
     const days = checkedDays();
-    const valid = [3, 4].includes(days.length);
-    const preview = { schedules: db.schedules };
+    const valid = days.length === 3 || (!jenny && days.length === 4);
+    const preview = { profile: db.profile, schedules: db.schedules };
     if (valid) setDays(preview, days, new Date());
     const indices = slots(preview, new Date());
     dialog
@@ -286,7 +296,9 @@ function editDays() {
               : plan[indices[i]][0]
             : ""),
       );
-    $("#hint").textContent = valid
+    $("#hint").textContent = jenny
+      ? valid ? "Your three workouts repeat each week." : "Choose three lifting days."
+      : valid
       ? days.length === 3
         ? "Three days selected. The fourth workout rolls into next week."
         : "Four days selected. Upper and lower body alternate."
@@ -314,6 +326,7 @@ let draft,
 // Rotate by calendar week so revisiting a day keeps its line.
 const lines = {
   upper: ["The cables missed you, Sanko.", "Sleeves are getting nervous.", "Urban 7 called. You’re on the ropes."],
+  glutes: ["The stairs have been warned.", "Glutes on duty. Lift on standby.", "Your hamstrings have plans tomorrow."],
   lower: ["Leg day. Unfortunately.", "The lift home is looking tempting.", "Tomorrow’s stairs have entered the chat."],
   rest: ["Today’s heavy lift? The duvet.", "Even the cables get a day off.", "The sofa finally made the programme."],
   short: ["Thirty seconds. How long could it be?", "Brief bursts of questionable judgement.", "Fast feet. Very slow clock."],
@@ -327,7 +340,7 @@ function dayLine(kind, day) {
   if (db.banter === false) return "";
   const week = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 604800000);
   const choices = lines[kind];
-  return `<div class="banter">${choices[week % choices.length]}</div>`;
+  return `<div class="banter">${choices[week % choices.length].replace("Sanko", person)}</div>`;
 }
 function home() {
   const w = schedule(db, focused);
@@ -383,9 +396,9 @@ function home() {
   main.innerHTML = `<div class="layout dashboard"><div class="primary">
  <div class="weekTop">${isToday ? '<strong class="rangeLink">This week</strong>' : btn("thisWeek", icon("arrow-left") + " Today", "rangeLink")}${btn("weekly", "Weekly plan " + icon("calendar-days"), "text")}</div>
  ${calendar(w)}
- <section class="hero ${runId ? "runHero recovery" : rest ? "recovery" : selected % 2 ? "lower" : "upper"}"><div class="eyebrow"><i></i>${active ? "In progress" : manual ? "Choose a workout" : title}</div><h1>${name}</h1><p>${focus}</p>
- <div class="meta">${runId && ran ? icon("check") + " Logged · " + clock(ran.seconds) : runId ? icon("clock-3") + " Optional · " + runDuration(runId) : rest ? icon("calendar-days") + " Next lift · " + (next ? shortDate(next.day) : "See plan") : match ? icon("check") + " Logged " + shortDate(new Date(match.end)) + " · " + completed(match) + " of " + total(match) + " sets" : icon("clock-3") + " 40–55 min " + icon("dumbbell") + " " + s.moves.length + " exercises"}</div>
- ${dayLine(active || (runId && db.run?.id === runId) ? "resume" : match || (runId && ran) ? "logged" : runId || (rest ? "rest" : selected % 2 ? "lower" : "upper"), focused)}
+ <section class="hero ${runId ? "runHero recovery" : rest ? "recovery" : (jenny ? selected !== 2 : selected % 2) ? "lower" : "upper"}"><div class="eyebrow"><i></i>${active ? "In progress" : manual ? "Choose a workout" : title}</div><h1>${name}</h1><p>${focus}</p>
+ <div class="meta">${runId && ran ? icon("check") + " Logged · " + clock(ran.seconds) : runId ? icon("clock-3") + " Optional · " + runDuration(runId) : rest ? icon("calendar-days") + " Next lift · " + (next ? shortDate(next.day) : "See plan") : match ? icon("check") + " Logged " + shortDate(new Date(match.end)) + " · " + completed(match) + " of " + total(match) + " sets" : icon("clock-3") + (jenny ? " 35–45 min " : " 40–55 min ") + icon("dumbbell") + " " + s.moves.length + " exercises"}</div>
+ ${dayLine(active || (runId && db.run?.id === runId) ? "resume" : match || (runId && ran) ? "logged" : runId || (rest ? "rest" : jenny ? ["lower", "glutes", "upper"][selected] : selected % 2 ? "lower" : "upper"), focused)}
  ${action}</section>
  <div class="sessionLinks">${btn("plan", icon("repeat-2") + " Choose workout", "text")}${btn("cardio", icon("activity") + " Treadmill", "text")}</div>
  ${
@@ -452,7 +465,7 @@ function demo(id) {
 function guide() {
   sheet(
     "Your training week",
-    `<p>Open Week to choose three or four training days. The four sessions alternate upper and lower body. With three days, the remaining session starts the following week.</p><h3>Missed a day?</h3><p>Choose a workout from Train and log it when you do it. Within the same week, it counts towards the matching session. Take rest days as needed.</p><h3>Before you lift</h3><p>Warm up for 5–8 minutes on a bike or rower. Start your first lift with light practice sets. If you’re new to a machine, ask gym staff to check your setup.</p><h3>Choosing a weight</h3><p>Finish each set with about two good reps left. Rest around two minutes after bigger lifts and a minute after smaller ones. Stop if a movement hurts.</p><h3>When to go heavier</h3><p>Once you reach the top of the range on every set with steady form, try the smallest increase next time. Log one dumbbell or one stack, and reps per side. Use the number printed on the stack.</p>`,
+    `<p>${jenny ? "Train your whole body three times a week, with extra work for your glutes and legs. Try Run & walk on an easy day. Add short intervals when you feel recovered. Move your sessions in Week." : "Open Week to choose three or four training days. The four sessions alternate upper and lower body. With three days, the remaining session starts the following week."}</p><h3>Missed a day?</h3><p>Choose a workout from Train and log it when you do it. Within the same week, it counts towards the matching session. Take rest days as needed.</p><h3>Before you lift</h3><p>Warm up for 5–8 minutes on a bike or rower. Start your first lift with light practice sets. If you’re new to a machine, ask gym staff to check your setup.</p><h3>Choosing a weight</h3><p>Finish each set with about two good reps left. Rest around two minutes after bigger lifts and a minute after smaller ones. Stop if a movement hurts.</p><h3>When to go heavier</h3><p>Once you reach the top of the range on every set with steady form, try the smallest increase next time. Log one dumbbell or one stack, and reps per side. Use the number printed on the stack.</p>`,
   );
 }
 const blocks = [
@@ -1102,6 +1115,20 @@ document.addEventListener("click", ({ target: t }) => {
     case "dropRun":
       runAction(act, a);
       break;
+    case "profile":
+      if (a === db.profile || !["sanko", "jenny"].includes(a)) break;
+      // A fresh document isolates drafts, rest timers, dialogs and audio cues.
+      if (db.run?.since != null) pauseRun();
+      if (!save()) break;
+      try {
+        localStorage.setItem(profileKey, a);
+      } catch {
+        notify("Could not switch profiles. Check available storage.", true);
+        break;
+      }
+      history.replaceState(null, "", location.pathname + location.search);
+      location.reload();
+      break;
     case "home":
       if (db.run) {
         go("cardio");
@@ -1351,7 +1378,7 @@ document.addEventListener("click", ({ target: t }) => {
     case "drop":
       if (act === "commit") {
         db.history.unshift({ ...s, end: Date.now() });
-        if (!s.label) db.next = (s.index + 1) % 4;
+        if (!s.label) db.next = (s.index + 1) % plan.length;
       }
       selected = db.next;
       focused = new Date();
@@ -1365,15 +1392,15 @@ document.addEventListener("click", ({ target: t }) => {
       go(act === "commit" ? "history" : "home");
       if (stored && act === "commit" && db.banter !== false) {
         const rope = s.moves.some(m => ex[m.id].kit.startsWith("Rope") && m.sets.some(x => x.done));
-        notify(rope ? "Logged. You know the ropes, Sanko." :
-          !s.label && s.index % 2 ? "Logged. Good luck with the stairs." :
+        notify(rope ? `Logged. You know the ropes, ${person}.` :
+          !s.label && (jenny || s.index % 2) ? "Logged. Good luck with the stairs." :
           "Logged. Urban 7 has a witness.");
       }
       break;
     case "settings":
       sheet(
-        "Training settings",
-        `${phoneBuild ? `<h3>Urban Gains on your phone</h3><p id="phoneStatus" role="status">${phoneStatus()}</p>${isSecureContext && !matchMedia("(display-mode: standalone)").matches && !navigator.standalone ? "<p>On iPhone, open Safari’s Share menu and choose Add to Home Screen. On Android, open Chrome’s menu and choose Add to Home screen.</p>" : ""}` : ""}<label class="banterToggle"><input id="banter" type="checkbox" ${db.banter === false ? "" : "checked"}>Gym banter</label><p>Weights for new workouts</p>${["kg", "lb"].map((u) => btn("unit:" + u, u, u === db.unit ? "dark" : "square")).join(" ")}<p>Your log stays in this browser on this device. Clearing site data removes it. Videos and thumbnails need an internet connection.</p>${btn("export", icon("download") + " Export log (JSON)", "dark")}`,
+        person + " · Training settings",
+        `${phoneBuild ? `<h3>Urban 7 Gains on your phone</h3><p id="phoneStatus" role="status">${phoneStatus()}</p>${isSecureContext && !matchMedia("(display-mode: standalone)").matches && !navigator.standalone ? "<p>On iPhone, open Safari’s Share menu and choose Add to Home Screen. On Android, open Chrome’s menu and choose Add to Home screen.</p>" : ""}` : ""}<label class="banterToggle"><input id="banter" type="checkbox" ${db.banter === false ? "" : "checked"}>Gym banter</label><p>Weights for new workouts</p>${["kg", "lb"].map((u) => btn("unit:" + u, u, u === db.unit ? "dark" : "square")).join(" ")}<p>Each profile has a separate log on this device. Anyone using this browser can switch profiles. Logs do not sync between phones. Clearing site data removes it. Videos and thumbnails need an internet connection.</p>${btn("export", icon("download") + " Export log (JSON)", "dark")}`,
       );
       $("#banter").onchange = (event) => {
         db.banter = event.target.checked;
@@ -1392,7 +1419,7 @@ document.addEventListener("click", ({ target: t }) => {
       link.href = URL.createObjectURL(
         new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }),
       );
-      link.download = "sanko-" + dateKey(new Date()) + ".json";
+      link.download = db.profile + "-" + dateKey(new Date()) + ".json";
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 5000);
       break;

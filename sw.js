@@ -1,5 +1,5 @@
 const prefix = 'sanko:' + self.registration.scope + ':';
-const version = prefix + 'bfb71bec0420ecb6';
+const version = prefix + '30ea7df220d993d1';
 const files = ["index.html","style.css","app.js","icons.js","running.js","schedule.js","plan.js","exercises.json","body.woff2","display.woff2","manifest.webmanifest","img/upper.jpg","img/lower.jpg","img/rest.jpg","img/cable.jpg","barlow-license.txt","dm-license.txt","lucide-license.txt","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache =>

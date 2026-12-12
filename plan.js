@@ -51,11 +51,26 @@ export const plan = [
     ],
   ],
 ];
-export function session(index) {
+export const jennyPlan = [
+  ["Legs & push", "Quads, glutes, chest & back", [
+    [28, 3, 8, 12], [17, 3, 8, 12], [50, 3, 8, 12],
+    [0, 2, 12, 15], [38, 2, 8, 10],
+  ]],
+  ["Glutes & pull", "Glutes, hamstrings, back & shoulders", [
+    [49, 3, 8, 10], [7, 3, 8, 12], [19, 2, 8, 12],
+    [53, 2, 10, 15], [1, 2, 10, 12],
+  ]],
+  ["Full body", "Legs, glutes, chest, back & core", [
+    [24, 2, 8, 10], [10, 3, 8, 12], [104, 3, 8, 12],
+    [26, 2, 10, 15], [5, 2, 10, 12],
+  ]],
+];
+export const planFor = db => db.profile === "jenny" ? jennyPlan : plan;
+export function session(index, programme = plan) {
   return {
     index,
     started: Date.now(),
-    moves: plan[index][2].map(([id, count, lo, hi]) => ({
+    moves: programme[index][2].map(([id, count, lo, hi]) => ({
       id,
       lo,
       hi,

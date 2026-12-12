@@ -1861,3 +1861,30 @@ header { padding-top: env(safe-area-inset-top); }
 }
 .banterToggle { min-height: 44px; gap: 10px; display: flex; align-items: center; }
 .banterToggle input { width: 20px; height: 20px; accent-color: #151614; }
+
+.people {
+  display: flex;
+  background: #eff0ec;
+  border-radius: 14px;
+  padding: 3px;
+  gap: 2px;
+}
+.people button {
+  min-height: 40px;
+  padding-inline: 15px;
+  border-radius: 11px;
+  font-size: .9rem;
+}
+.people [aria-pressed=true] { background: #171816; color: var(--lime); }
+.bar .avatar { flex: none; background: transparent; }
+@media (min-width: 781px) and (max-width: 1160px) {
+  .bar { flex-wrap: wrap; height: auto; padding-block: 8px; gap: 5px; }
+  .bar nav { order: 1; width: 100%; justify-content: space-between; }
+  .people { margin-left: auto; }
+}
+@media (max-width: 780px) {
+  .brand { font-size: clamp(1.1rem, 5.5vw, 1.65rem); gap: 6px; }
+  .people { margin-left: auto; }
+  .people button { font-size: .83rem; padding-inline: clamp(7px, 2.7vw, 14px); }
+  .bar .avatar { width: 38px; }
+}

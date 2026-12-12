@@ -90,9 +90,11 @@ export const defaultRunDays = {
   mode: "alternate",
   first: "2026-12-07",
 };
+const jennyRuns = { ...defaultRunDays, easy: 1, intervals: 5, mode: "short" };
+export const runsFor = db => db.profile === "jenny" ? jennyRuns : defaultRunDays;
 export function scheduledRun(db, day, index) {
   const start = dateKey(monday(day));
-  const rule = db.runRules?.find((r) => r.first <= start) || defaultRunDays;
+  const rule = db.runRules?.find((r) => r.first <= start) || runsFor(db);
   if (start < rule.first || index !== null) return null;
   if (weekday(day) === rule.easy) return "easy";
   if (weekday(day) !== rule.intervals) return null;
