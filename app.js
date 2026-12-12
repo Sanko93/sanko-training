@@ -17,7 +17,7 @@ import {
   setDays,
 } from "./schedule.js";
 import icons from "./icons.js";
-import { plan, session, total, completed, dateKey } from "./plan.js";
+import { weightHistory, plan, session, total, completed, dateKey } from "./plan.js";
 const phoneBuild = document.querySelector('link[rel="manifest"]');
 function phoneStatus() {
   if (!phoneBuild) return "";
@@ -579,25 +579,46 @@ function beginCable(label, ids) {
 }
 const setText = (x, e, u) =>
   `${body(e) ? "" : x.load + " " + u + " × "}${x.reps}`;
+function weightHint(m, j, unit) {
+  const e = ex[m.id];
+  const last = db.history.find(h => !h.runId && h.moves.some(v =>
+    v.id === m.id && v.sets.some(x => x.done)));
+  if (!last) return "";
+  const sets = last.moves.filter(v => v.id === m.id).flatMap(v => v.sets)
+    .filter(x => x.done).map(x => setText(x, e, last.unit));
+  const previous = `<small>Last time · ${date(last.end)}<br>${sets.join(" / ")}</small>`;
+  if (body(e)) return previous;
+  const {sessions, usual} = weightHistory(db.history, m.id, unit);
+  if (!sessions.length) return previous;
+  const label = sessions.length === 1 ? "Last workout" : "Usual weight";
+  return `<div class="weightHint"><strong>${label} · ${usual} ${unit}</strong>
+    ${btn("fillLoad:" + j, "Fill empty weights", "fillLoad", "Fill empty weights with " + usual + " " + unit + " for " + e.name)}
+    ${previous}</div>`;
+}
+function myWeights() {
+  const ids = new Set(db.history.flatMap(h => h.runId ? [] : h.moves.map(m => m.id)));
+  const rows = [...ids].filter(id => !body(ex[id]))
+    .sort((a,b) => ex[a].name.localeCompare(ex[b].name))
+    .flatMap(id => ["kg","lb"].map(unit => {
+      const {sessions, usual} = weightHistory(db.history, id, unit);
+      if (!sessions.length) return "";
+      return `<details class="lift"><summary><span>${ex[id].name}</span><strong>${usual} ${unit}</strong></summary>
+        <small>${ex[id].kit} · ${sessions.length === 1 ? "Last workout" : "Usual weight over " + sessions.length + " workouts"}</small>
+        ${sessions.map(h => `<p><b>${date(h.end)}</b><br>${h.sets.map(x => setText(x,ex[id],unit)).join(" / ")}${side(ex[id])}</p>`).join("")}</details>`;
+    })).join("");
+  return `<details class="weights"><summary>My weights</summary>
+    <p>${rows ? "Your most frequent weight across the last five workouts for each exercise. Ties use the most recent set. Tap an exercise to see your sets." : "Enter your weight and reps, check the set and save your workout. Your weights will appear here."}</p>${rows}</details>`;
+}
 function workout() {
   const s = db.active;
   main.innerHTML = `<div class="log training"><div class="section"><h1>${sessionName(s)}</h1>${btn("finish", "Finish workout", "dark")}</div><div class="progress"><span id="count"></span>${btn("timer:90", icon("timer") + " Rest timer", "text")}</div><progress max="${total(s)}" value="${completed(s)}"></progress>
  <details><summary>Warm-up & weight guide</summary><p>Start with 5–8 minutes of easy cardio and lighter practice sets. Log the weight per dumbbell or stack. For single-sided moves, record one set after both sides.</p>${btn("guide", "Progression guide", "text")}</details>
  ${s.moves
    .map((m, j) => {
-     const e = ex[m.id],
-       last = db.history
-         .flatMap((h) => h.moves.map((v) => ({ ...v, unit: h.unit })))
-         .find((v) => v.id === m.id && v.sets.some((x) => x.done));
-     return `<section class="block">${row(m.id, j, m)}<div class="pad"><p>${e.kit} · ${e.cue}</p>${
-       last
-         ? `<small>Last time &nbsp; ${last.sets
-             .filter((x) => x.done)
-             .map((x) => setText(x, e, last.unit))
-             .join(" / ")}</small>`
-         : ""
-     }
- <div class="set labels"><span>Set</span><span>${body(e) ? "Load" : s.unit}</span><span>Reps${side(e)}</span><span>Done</span></div>
+     const e = ex[m.id];
+     const loadLabel = body(e) ? "Load" : s.unit + (/^Dumbbell/.test(e.kit) ? " each" : cable(e) ? " / stack" : "");
+     return `<section class="block">${row(m.id, j, m)}<div class="pad"><p>${e.kit} · ${e.cue}</p>${weightHint(m,j,s.unit)}
+ <div class="set labels"><span>Set</span><span>${loadLabel}</span><span>Reps${side(e)}</span><span>Done</span></div>
  ${m.sets.map((x, k) => `${k ? btn("copySet:" + j + ":" + k, icon("repeat-2") + " Copy previous set", "copySet") : ""}<div class="set ${x.done ? "done" : ""}" data-pos="${j}:${k}"><b>${k + 1}</b>${body(e) ? "<span>Body</span>" : field("load", j, k, x, e)}${field("reps", j, k, x, e)}${btn("check:" + j + ":" + k, icon("check"), "square", "Toggle set " + (k + 1) + " of " + e.name)}</div>`).join("")}
  ${btn("more:" + j, icon("plus") + " Add set", "text")}</div></section>`;
    })
@@ -887,7 +908,7 @@ function runAction(act, a) {
 }
 
 function historyView() {
-  main.innerHTML = `<div class="log"><h1>History</h1>${week()}${breakdown()}${
+  main.innerHTML = `<div class="log"><h1>History</h1>${myWeights()}${week()}${breakdown()}${
     db.history
       .map((s) =>
         s.runId
@@ -1015,6 +1036,10 @@ function tick() {
 }
 setInterval(tick, 1000);
 function syncCopyButtons() {
+  main.querySelectorAll(".fillLoad").forEach(b => {
+    const j = b.dataset.act.split(":")[1];
+    b.disabled = !db.active.moves[j].sets.some(x => !x.done && x.load === "");
+  });
   main.querySelectorAll(".copySet").forEach((b) => {
     const [, j, k] = b.dataset.act.split(":");
     const sets = db.active.moves[j].sets,
@@ -1224,6 +1249,20 @@ document.addEventListener("click", ({ target: t }) => {
       update();
       break;
     }
+    case "fillLoad": {
+      const m = s.moves[j];
+      const {usual} = weightHistory(db.history, m.id, s.unit);
+      if (usual == null || body(ex[m.id])) break;
+      m.sets.forEach((x, index) => {
+        if (x.done || x.load !== "") return;
+        const input = main.querySelector(`[data-pos="${j}:${index}"] [data-field="load"]`);
+        if (input.validity.badInput) return;
+        input.value = x.load = String(usual);
+      });
+      save();
+      syncCopyButtons();
+      break;
+    }
     case "copySet": {
       const m = s.moves[j],
         previous = m.sets[k - 1],
@@ -1240,7 +1279,7 @@ document.addEventListener("click", ({ target: t }) => {
       row
         .querySelector("button[data-act^=check]")
         .focus({ preventScroll: true });
-      b.hidden = true;
+      syncCopyButtons();
       break;
     }
     case "more":

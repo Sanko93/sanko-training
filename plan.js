@@ -76,3 +76,24 @@ export const dateKey = (d) =>
     String(d.getMonth() + 1).padStart(2, "0"),
     String(d.getDate()).padStart(2, "0"),
   ].join("-");
+
+// History is newest first. Keep each equipment variation and unit separate.
+export function weightHistory(history, id, unit) {
+  const sessions = [], counts = new Map();
+  for (const h of history) {
+    if (h.runId || h.unit !== unit) continue;
+    const sets = h.moves.filter(m => m.id === id).flatMap(m => m.sets)
+      .filter(x => x.done && x.load !== "" && x.load != null &&
+        Number.isFinite(Number(x.load)) && Number(x.load) >= 0);
+    if (!sets.length) continue;
+    sessions.push({end: h.end, sets});
+    // First encountered wins ties, starting with the most recent checked set.
+    for (const x of sets.toReversed()) {
+      const load = Number(x.load);
+      counts.set(load, (counts.get(load) || 0) + 1);
+    }
+    if (sessions.length === 5) break;
+  }
+  const usual = [...counts].sort((a,b) => b[1] - a[1])[0]?.[0];
+  return {sessions, usual};
+}
