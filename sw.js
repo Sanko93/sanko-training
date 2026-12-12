@@ -1,9 +1,11 @@
 const prefix = 'sanko:' + self.registration.scope + ':';
-const version = prefix + '30ea7df220d993d1';
+const release = '5121d2f46af48751';
+const version = prefix + release;
 const files = ["index.html","style.css","app.js","icons.js","running.js","schedule.js","plan.js","exercises.json","body.woff2","display.woff2","manifest.webmanifest","img/upper.jpg","img/lower.jpg","img/rest.jpg","img/cable.jpg","barlow-license.txt","dm-license.txt","lucide-license.txt","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache =>
-    cache.addAll(files.map(file => new Request(file, {cache: 'reload'})))));
+    cache.addAll(files.map(file => new Request(file + '?release=' + release, {cache: 'reload'}))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -17,5 +19,5 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
   const file = request.url.slice(self.registration.scope.length).split(/[?#]/)[0] || 'index.html';
   if (!files.includes(file)) return;
-  event.respondWith(caches.open(version).then(async cache => (await cache.match(file)) || fetch(request)));
+  event.respondWith(caches.open(version).then(async cache => (await cache.match(file + '?release=' + release)) || fetch(request)));
 });

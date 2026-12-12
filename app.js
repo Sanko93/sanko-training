@@ -32,8 +32,21 @@ function setStatus(message) {
 }
 if (phoneBuild && isSecureContext) {
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => navigator.serviceWorker.ready)
+    const sw = navigator.serviceWorker;
+    // Avoid interrupting a workout, timer or open editor when a release arrives.
+    if (sw.controller) sw.addEventListener("controllerchange", () => {
+      if (location.hash || document.querySelector("dialog[open]") ||
+          document.querySelector(".training, .runScreen")) {
+        setStatus("Update ready. Reopen the app after your session.");
+      } else location.reload();
+    }, {once:true});
+    sw.register("./sw.js?profiles=1", {updateViaCache:"none"})
+      .then(reg => {
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && navigator.onLine) reg.update().catch(() => {});
+        });
+        return sw.ready;
+      })
       .then(() => setStatus("Ready offline. Videos need internet."))
       .catch(() => setStatus("Offline setup failed. Reopen while online."));
   } else setStatus("Offline access unavailable in this browser.");
