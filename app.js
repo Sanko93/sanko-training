@@ -85,6 +85,7 @@ let view = route(),
 const save = () => {
   try {
     localStorage.setItem(key, JSON.stringify(db));
+    return true;
   } catch {
     notify("Storage full. Export your log before closing.", true);
   }
@@ -310,6 +311,24 @@ function row(id, j, m, caption) {
 }
 let draft,
   manual = false;
+// Rotate by calendar week so revisiting a day keeps its line.
+const lines = {
+  upper: ["The cables missed you, Sanko.", "Sleeves are getting nervous.", "Urban 7 called. You’re on the ropes."],
+  lower: ["Leg day. Unfortunately.", "The lift home is looking tempting.", "Tomorrow’s stairs have entered the chat."],
+  rest: ["Today’s heavy lift? The duvet.", "Even the cables get a day off.", "The sofa finally made the programme."],
+  short: ["Thirty seconds. How long could it be?", "Brief bursts of questionable judgement.", "Fast feet. Very slow clock."],
+  long: ["Three minutes is a long song.", "The clock’s taking its time today.", "A fine day to get nowhere fast."],
+  easy: ["A little jog. A little stroll. Very civilised.", "Walking breaks are in the contract.", "Sanko, the scenic route is indoors."],
+  steady: ["Same view. Different playlist.", "Urban 7’s longest road to nowhere.", "All that running and still in Urban 7."],
+  logged: ["Already logged. Admiring your work?", "Look at you, keeping receipts.", "It’s in the books, Sanko."],
+  resume: ["Back for the sequel, Sanko?", "Right where you left it.", "And now, back to the main event."],
+};
+function dayLine(kind, day) {
+  if (db.banter === false) return "";
+  const week = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 604800000);
+  const choices = lines[kind];
+  return `<div class="banter">${choices[week % choices.length]}</div>`;
+}
 function home() {
   const w = schedule(db, focused);
   const item = w.days[weekday(focused)];
@@ -366,6 +385,7 @@ function home() {
  ${calendar(w)}
  <section class="hero ${runId ? "runHero recovery" : rest ? "recovery" : selected % 2 ? "lower" : "upper"}"><div class="eyebrow"><i></i>${active ? "In progress" : manual ? "Choose a workout" : title}</div><h1>${name}</h1><p>${focus}</p>
  <div class="meta">${runId && ran ? icon("check") + " Logged · " + clock(ran.seconds) : runId ? icon("clock-3") + " Optional · " + runDuration(runId) : rest ? icon("calendar-days") + " Next lift · " + (next ? shortDate(next.day) : "See plan") : match ? icon("check") + " Logged " + shortDate(new Date(match.end)) + " · " + completed(match) + " of " + total(match) + " sets" : icon("clock-3") + " 40–55 min " + icon("dumbbell") + " " + s.moves.length + " exercises"}</div>
+ ${dayLine(active || (runId && db.run?.id === runId) ? "resume" : match || (runId && ran) ? "logged" : runId || (rest ? "rest" : selected % 2 ? "lower" : "upper"), focused)}
  ${action}</section>
  <div class="sessionLinks">${btn("plan", icon("repeat-2") + " Choose workout", "text")}${btn("cardio", icon("activity") + " Treadmill", "text")}</div>
  ${
@@ -889,8 +909,10 @@ function runAction(act, a) {
         moves: [],
       });
       db.run = null;
-      save();
+      const saved = save();
       go("history");
+      if (saved && db.banter !== false) notify("Run logged. Still in the same postcode.");
+
       break;
     }
     case "removeRun":
@@ -1338,15 +1360,26 @@ document.addEventListener("click", ({ target: t }) => {
       db.active = null;
       db.until = 0;
       draft = null;
-      save();
+      const stored = save();
       tick();
       go(act === "commit" ? "history" : "home");
+      if (stored && act === "commit" && db.banter !== false) {
+        const rope = s.moves.some(m => ex[m.id].kit.startsWith("Rope") && m.sets.some(x => x.done));
+        notify(rope ? "Logged. You know the ropes, Sanko." :
+          !s.label && s.index % 2 ? "Logged. Good luck with the stairs." :
+          "Logged. Urban 7 has a witness.");
+      }
       break;
     case "settings":
       sheet(
         "Training settings",
-        `${phoneBuild ? `<h3>Sanko on your phone</h3><p id="phoneStatus" role="status">${phoneStatus()}</p>${isSecureContext && !matchMedia("(display-mode: standalone)").matches && !navigator.standalone ? "<p>On iPhone, open Safari’s Share menu and choose Add to Home Screen. On Android, open Chrome’s menu and choose Add to Home screen.</p>" : ""}` : ""}<p>Weights for new workouts</p>${["kg", "lb"].map((u) => btn("unit:" + u, u, u === db.unit ? "dark" : "square")).join(" ")}<p>Your log stays in this browser on this device. Clearing site data removes it. Videos and thumbnails need an internet connection.</p>${btn("export", icon("download") + " Export log (JSON)", "dark")}`,
+        `${phoneBuild ? `<h3>Urban Gains on your phone</h3><p id="phoneStatus" role="status">${phoneStatus()}</p>${isSecureContext && !matchMedia("(display-mode: standalone)").matches && !navigator.standalone ? "<p>On iPhone, open Safari’s Share menu and choose Add to Home Screen. On Android, open Chrome’s menu and choose Add to Home screen.</p>" : ""}` : ""}<label class="banterToggle"><input id="banter" type="checkbox" ${db.banter === false ? "" : "checked"}>Gym banter</label><p>Weights for new workouts</p>${["kg", "lb"].map((u) => btn("unit:" + u, u, u === db.unit ? "dark" : "square")).join(" ")}<p>Your log stays in this browser on this device. Clearing site data removes it. Videos and thumbnails need an internet connection.</p>${btn("export", icon("download") + " Export log (JSON)", "dark")}`,
       );
+      $("#banter").onchange = (event) => {
+        db.banter = event.target.checked;
+        save();
+        if (view === "home") home();
+      };
       break;
     case "unit":
       db.unit = a;

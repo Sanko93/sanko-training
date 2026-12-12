@@ -157,22 +157,26 @@ nav,
   height: 78px;
 }
 .brand {
-  font-size: 32px;
-  gap: 11px;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.4rem, 2.45vw, 2rem);
+  gap: 10px;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
 }
 .brand i {
-  width: 25px;
-  height: 23px;
-  transform: skew(-23deg);
-  background: linear-gradient(
-    90deg,
-    #161715 24%,
-    transparent 24% 38%,
-    #161715 38% 62%,
-    transparent 62% 76%,
-    #161715 76%
-  );
+  width: 1.26em;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 22%;
+  background: #151614;
+  display: grid;
+  place-items: center;
+}
+.brand i::before {
+  content: "";
+  width: 76%;
+  height: 50%;
+  background: var(--lime);
+  clip-path: polygon(0 100%,25% 0,41% 0,16% 100%,0 100%,24.5% 100%,49.7% 0,100% 0,94.6% 22.4%,54.7% 100%,34.2% 100%,73.2% 26%,59% 26%,40.6% 100%,24.5% 100%);
 }
 nav {
   gap: 8px;
@@ -738,7 +742,7 @@ summary {
     height: 62px;
   }
   .brand {
-    font-size: 27px;
+    font-size: clamp(1.4rem, 6.8vw, 1.75rem);
   }
   .avatar {
     width: 36px;
@@ -1838,3 +1842,22 @@ header { padding-top: env(safe-area-inset-top); }
 .lift[open] summary::before { content: "▾"; }
 .lift summary strong { white-space: nowrap; }
 .lift small { display: block; margin-bottom: 12px; }
+
+@media (min-width: 981px) and (max-width: 1120px) {
+  nav button { padding-inline: 12px; }
+}
+@media (min-width: 781px) and (max-width: 880px) {
+  nav button { padding-inline: 6px; gap: 5px; }
+}
+.dashboard .meta:has(+ .banter) { margin-bottom: 12px; }
+.banter {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 18px;
+  color: var(--lime);
+  text-shadow: 0 1px 4px #080907;
+  text-wrap: balance;
+}
+.banterToggle { min-height: 44px; gap: 10px; display: flex; align-items: center; }
+.banterToggle input { width: 20px; height: 20px; accent-color: #151614; }
