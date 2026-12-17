@@ -96,7 +96,7 @@ export const dateKey = (d) =>
 export function weightHistory(history, id, unit) {
   const sessions = [], counts = new Map();
   for (const h of history) {
-    if (h.runId || h.unit !== unit) continue;
+    if (h.runId || h.classId || h.unit !== unit) continue;
     const sets = h.moves.filter(m => m.id === id).flatMap(m => m.sets)
       .filter(x => x.done && x.load !== "" && x.load != null &&
         Number.isFinite(Number(x.load)) && Number(x.load) >= 0);
@@ -114,7 +114,7 @@ export function weightHistory(history, id, unit) {
 }
 
 export const moveDone = m => m.sets.length > 0 && m.sets.every(x => x.done);
-export const liftDone = s => !s.runId && s.moves.length > 0 && s.moves.every(moveDone);
+export const liftDone = s => !s.runId && !s.classId && s.moves.length > 0 && s.moves.every(moveDone);
 export function stampCard(history) {
   const count = history.filter(liftDone).length;
   return { count, round: Math.ceil(count / 7) || 1, stamps: count ? (count - 1) % 7 + 1 : 0 };

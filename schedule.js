@@ -49,7 +49,11 @@ export function schedule(db, d) {
       key = dateKey(day);
     const logged = logs.filter((h) => dateKey(new Date(h.end)) === key);
     const match =
-      index === null ? null : logs.find((h) => !h.label && h.index === index);
+      index === null
+        ? null
+        : logs.find((h) => !h.label && h.index === index) ||
+          logged.find((h) => h.classId && h.replacesDay === key) ||
+          null;
     return { day, key, index, logged, match };
   });
   return {

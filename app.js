@@ -161,22 +161,31 @@ const dayName = (d) => names[weekday(d)];
 const shortDate = (d) =>
   d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 const range = (w) => shortDate(w.start) + " – " + shortDate(w.days[6].day);
-const progressText = (w) => `${w.done} of ${w.count} lifts logged`;
+const progressText = (w) => {
+  const hasClass = w.days.some((d) => d.match?.classId);
+  return `${w.done} of ${w.count} ${hasClass ? "sessions" : "lifts"} logged`;
+};
 function week() {
   const w = schedule(db, new Date());
-  return `<div class="week">${heading("This week", btn("weekly", "View plan " + icon("arrow-right"), "text"))}<p>${progressText(w)} · ${w.logs.reduce((n, h) => n + completed(h), 0)} sets</p>${w.logs.some((h) => h.runId) ? `<p>Treadmill · ${clock(w.logs.reduce((n, h) => n + (h.seconds || 0), 0))} this week</p>` : ""}</div>`;
+  const classes = w.logs.filter((h) => h.classId);
+  return `<div class="week">${heading("This week", btn("weekly", "View plan " + icon("arrow-right"), "text"))}<p>${progressText(w)} · ${w.logs.reduce((n, h) => n + completed(h), 0)} sets</p>${classes.length ? `<p>Gym classes · ${classes.length === 1 ? esc(classes[0].label) : classes.length + " logged"} this week</p>` : ""}${w.logs.some((h) => h.runId) ? `<p>Treadmill · ${clock(w.logs.reduce((n, h) => n + (h.seconds || 0), 0))} this week</p>` : ""}</div>`;
 }
 function calendar(w) {
   return `<div class="datebar">${w.days
     .map(({ day, key, index, match, logged }, i) => {
       const selectedDay = key === dateKey(focused);
       const ran = logged.some((h) => h.runId);
-      const name = scheduledRun(db, day, index)
-        ? "Run"
-        : index === null
-          ? "Rest"
-          : plan[index][0];
-      return `<button data-act="day:${i}" aria-pressed="${selectedDay}" aria-label="${date(day)}, ${name}${match ? ", logged" : ""}" class="${selectedDay ? "chosenDay" : ""} ${key === todayKey() ? "now" : ""}"><span>${dayName(day).slice(0, 3)}</span><b>${day.getDate()}</b><span>${match || (ran && index === null) ? icon("check") : name.split(" ")[0]}</span></button>`;
+      const classed = logged.find((h) => h.classId);
+      const name = match?.classId
+        ? match.label
+        : classed && index === null
+          ? classed.label
+          : scheduledRun(db, day, index)
+            ? "Run"
+            : index === null
+              ? "Rest"
+              : plan[index][0];
+      return `<button data-act="day:${i}" aria-pressed="${selectedDay}" aria-label="${esc(date(day) + ", " + name + (match || classed ? ", logged" : ""))}" class="${selectedDay ? "chosenDay" : ""} ${key === todayKey() ? "now" : ""}"><span>${dayName(day).slice(0, 3)}</span><b>${day.getDate()}</b><span>${match || ((ran || classed) && index === null) ? icon("check") : esc(name.split(" ")[0])}</span></button>`;
     })
     .join("")}</div>`;
 }
@@ -191,13 +200,16 @@ function roster(w) {
           ? "Logged"
           : "Logged " + shortDate(new Date(match.end))
         : "";
+      const replaced = match?.classId;
+      const extraLogged = logged.filter(
+        (h) => h !== match && (h.label || h.index !== index),
+      );
       return btn(
         "openDay:" + i,
-        `<span class="stamp">${dayName(day).slice(0, 3)}<b>${day.getDate()}</b></span><span class="description"><strong>${runId ? runs[runId].name : rest ? "Rest day" : plan[index][0]}${today ? "<em>Today</em>" : ""}</strong><small>${runId ? "Optional treadmill · " + runDuration(runId) : rest ? "Recovery or an easy walk" : plan[index][1]}</small>${status ? `<small class="logged">${icon("check")} ${status} · ${completed(match)}/${total(match)} sets</small>` : ""}${logged
-          .filter((h) => h.label || h.index !== index)
-          .map((h) => `<small>Logged · ${sessionName(h)}</small>`)
+        `<span class="stamp">${dayName(day).slice(0, 3)}<b>${day.getDate()}</b></span><span class="description"><strong>${replaced ? esc(match.label) : runId ? runs[runId].name : rest ? "Rest day" : plan[index][0]}${today ? "<em>Today</em>" : ""}</strong><small>${replaced ? "Gym class · replaced " + plan[index][0] : runId ? "Optional treadmill · " + runDuration(runId) : rest ? "Recovery or an easy walk" : plan[index][1]}</small>${status ? `<small class="logged">${icon("check")} ${status}${replaced ? (match.minutes ? " · " + match.minutes + " min" : "") : " · " + completed(match) + "/" + total(match) + " sets"}</small>` : ""}${extraLogged
+          .map((h) => `<small class="${h.classId ? "logged" : ""}">${h.classId ? icon("check") + " " : ""}Logged · ${esc(sessionName(h))}${h.classId && h.minutes ? " · " + h.minutes + " min" : ""}</small>`)
           .join("")}</span>${icon("chevron-right")}`,
-        `dayRow ${today ? "present" : ""} ${rest && !runId ? "off" : ""}`,
+        `dayRow ${today ? "present" : ""} ${rest && !runId && !extraLogged.length ? "off" : ""}`,
       );
     })
     .join("")}</div>`;
@@ -284,7 +296,7 @@ function weekly() {
   main.innerHTML = `<div class="planner"><div class="planTitle"><h1>Weekly plan</h1>${btn("editDays", icon("settings-2") + " Edit days", "dark")}</div>
  <div class="weekControls">${btn("shift:-1", icon("arrow-left"), "square", "Previous week")}${btn("thisWeek", `<strong>${range(w)}</strong><small>${weekOffset ? "Return to this week" : "This week"}</small>`, "rangeButton")}${btn("shift:1", icon("arrow-right"), "square", "Next week")}</div>
  <div class="weekSwitch"><button data-act="daysMode" aria-pressed="${!muscleMode}">Days</button><button data-act="musclesMode" aria-pressed="${muscleMode}">Muscle groups</button></div>
- <div class="planGrid ${muscleMode ? "showMuscles" : ""}"><section class="weekCard"><div class="planProgress">${progressText(w)}<span>${jenny ? "3-day full body" : w.count === 3 ? "3-day rotation" : "4-day split"}</span></div>${roster(w)}<div class="runLink">${btn("cardio", icon("activity") + " Treadmill", "text")}${btn("runDays", "Edit runs", "text")}</div></section>
+ <div class="planGrid ${muscleMode ? "showMuscles" : ""}"><section class="weekCard"><div class="planProgress">${progressText(w)}<span>${jenny ? "3-day full body" : w.count === 3 ? "3-day rotation" : "4-day split"}</span></div>${roster(w)}<div class="runLink">${btn("addClass", icon("plus") + " Log gym class", "text")}${btn("cardio", icon("activity") + " Treadmill", "text")}${btn("runDays", "Edit runs", "text")}</div></section>
  <div>${muscleList(w)}${btn("guide", "Training & recovery guide " + icon("chevron-right"), "choice")}</div></div></div>`;
 }
 function editDays() {
@@ -368,13 +380,30 @@ function home() {
   if (!rest && (!draft || draft.index !== selected)) draft = session(selected);
   const s = rest ? null : active ? db.active : draft;
   const ran = item.logged.find((h) => h.runId);
-  const runId = rest ? scheduledRun(db, focused, selected) : null;
-  const name = runId ? runs[runId].name : rest ? "Rest day" : plan[selected][0];
-  const focus = runId
-    ? pattern(runId)
+  const gymClass = match?.classId
+    ? match
     : rest
-      ? "Take it easy or go for a walk."
-      : plan[selected][1];
+      ? item.logged.find((h) => h.classId)
+      : null;
+  const runId = rest && !gymClass ? scheduledRun(db, focused, selected) : null;
+  const name = gymClass
+    ? esc(gymClass.label)
+    : runId
+      ? runs[runId].name
+      : rest
+        ? "Rest day"
+        : plan[selected][0];
+  const focus = gymClass
+    ? gymClass.notes
+      ? esc(gymClass.notes)
+      : gymClass.index != null && plan[gymClass.index]
+        ? "Gym class · instead of " + plan[gymClass.index][0]
+        : "Manual gym class"
+    : runId
+      ? pattern(runId)
+      : rest
+        ? "Take it easy or go for a walk."
+        : plan[selected][1];
   const nextAction = next
     ? btn(
         "nextDay",
@@ -388,7 +417,7 @@ function home() {
     : db.active
       ? btn(
           "resume",
-          "Resume " + sessionName(db.active) + icon("arrow-right"),
+          "Resume " + esc(sessionName(db.active)) + icon("arrow-right"),
           "lime",
         )
       : runId && ran
@@ -399,25 +428,52 @@ function home() {
               "View run " + icon("arrow-right"),
               "lime",
             )
-          : rest || match
+          : rest || match || gymClass
             ? nextAction
             : btn(
                 "start",
                 (isToday ? "Start workout" : "Train now") + icon("arrow-right"),
                 "lime",
               );
+  const heroKind = gymClass
+    ? "runHero recovery"
+    : runId
+      ? "runHero recovery"
+      : rest
+        ? "recovery"
+        : (jenny ? selected !== 2 : selected % 2)
+          ? "lower"
+          : "upper";
+  const heroMeta = gymClass
+    ? icon("check") +
+      " Logged" +
+      (gymClass.minutes ? " · " + gymClass.minutes + " min" : "") +
+      (gymClass.index != null && plan[gymClass.index]
+        ? " · Replaced " + plan[gymClass.index][0]
+        : " · Extra session")
+    : runId && ran
+      ? icon("check") + " Logged · " + clock(ran.seconds)
+      : runId
+        ? icon("clock-3") + " Optional · " + runDuration(runId)
+        : rest
+          ? icon("calendar-days") + " Next lift · " + (next ? shortDate(next.day) : "See plan")
+          : match
+            ? icon("check") + " Logged " + shortDate(new Date(match.end)) + " · " + completed(match) + " of " + total(match) + " sets"
+            : icon("clock-3") + (jenny ? " 35–45 min " : " 40–55 min ") + icon("dumbbell") + " " + s.moves.length + " exercises";
   main.innerHTML = `<div class="layout dashboard"><div class="primary">
  <div class="weekTop">${isToday ? '<strong class="rangeLink">This week</strong>' : btn("thisWeek", icon("arrow-left") + " Today", "rangeLink")}${btn("weekly", "Weekly plan " + icon("calendar-days"), "text")}</div>
  ${calendar(w)}
- <section class="hero ${runId ? "runHero recovery" : rest ? "recovery" : (jenny ? selected !== 2 : selected % 2) ? "lower" : "upper"}"><div class="eyebrow"><i></i>${active ? "In progress" : manual ? "Choose a workout" : title}</div><h1>${name}</h1><p>${focus}</p>
- <div class="meta">${runId && ran ? icon("check") + " Logged · " + clock(ran.seconds) : runId ? icon("clock-3") + " Optional · " + runDuration(runId) : rest ? icon("calendar-days") + " Next lift · " + (next ? shortDate(next.day) : "See plan") : match ? icon("check") + " Logged " + shortDate(new Date(match.end)) + " · " + completed(match) + " of " + total(match) + " sets" : icon("clock-3") + (jenny ? " 35–45 min " : " 40–55 min ") + icon("dumbbell") + " " + s.moves.length + " exercises"}</div>
- ${dayLine(active || (runId && db.run?.id === runId) ? "resume" : match || (runId && ran) ? "logged" : runId || (rest ? "rest" : jenny ? ["lower", "glutes", "upper"][selected] : selected % 2 ? "lower" : "upper"), focused)}
+ <section class="hero ${heroKind}"><div class="eyebrow"><i></i>${active ? "In progress" : manual ? "Choose a workout" : title}</div><h1>${name}</h1><p>${focus}</p>
+ <div class="meta">${heroMeta}</div>
+ ${dayLine(active || (runId && db.run?.id === runId) ? "resume" : match || gymClass || (runId && ran) ? "logged" : runId || (rest ? "rest" : jenny ? ["lower", "glutes", "upper"][selected] : selected % 2 ? "lower" : "upper"), focused)}
  ${action}</section>
- <div class="sessionLinks">${btn("plan", icon("repeat-2") + " Choose workout", "text")}${btn("cardio", icon("activity") + " Treadmill", "text")}</div>
+ <div class="sessionLinks">${btn("plan", icon("repeat-2") + " Choose workout", "text")}${btn("addClass", icon("plus") + " Log class", "text")}${btn("cardio", icon("activity") + " Treadmill", "text")}</div>
  ${
-   rest
-     ? `<section class="weekCard mobileRoster">${heading("Your week", btn("editDays", "Edit days", "text"))}${roster(w)}</section><section class="restNext">${heading("Next workout")}${next ? btn("nextDay", `<span><strong>${plan[next.index][0]} · ${shortDate(next.day)}</strong><small>${plan[next.index][1]}</small></span>` + icon("arrow-right"), "choice") : ""}</section>`
-     : `${heading("Exercises", `<small>${total(s)} working sets</small>`)}
+   gymClass
+     ? `<section class="classSummary">${heading("Gym class logged", btn("removeClass:" + gymClass.end, "Remove class", "text"))}<p>${gymClass.index != null && plan[gymClass.index] ? `Counted in place of <strong>${plan[gymClass.index][0]}</strong> in this week’s plan.` : "Logged as an extra gym class on this day."}${gymClass.minutes ? " Duration: " + gymClass.minutes + " min." : ""}</p>${gymClass.notes ? `<p>${esc(gymClass.notes)}</p>` : ""}</section><section class="weekCard mobileRoster">${heading("Your week", btn("editDays", "Edit days", "text"))}${roster(w)}</section>`
+     : rest
+       ? `<section class="weekCard mobileRoster">${heading("Your week", btn("editDays", "Edit days", "text"))}${roster(w)}</section><section class="restNext">${heading("Next workout")}${next ? btn("nextDay", `<span><strong>${plan[next.index][0]} · ${shortDate(next.day)}</strong><small>${plan[next.index][1]}</small></span>` + icon("arrow-right"), "choice") : ""}</section>`
+       : `${heading("Exercises", `<small>${total(s)} working sets</small>`)}
  <div class="rows">${s.moves.map((m, j) => row(m.id, j, m)).join("")}</div>`
  }</div>${rail(w)}</div>`;
 }
@@ -691,7 +747,7 @@ function workout() {
   const s = db.active;
   main.innerHTML = `<div class="log training"><div class="section"><h1>${sessionName(s)}</h1>${btn("finish", "Finish workout", "dark")}</div><div class="progress"><span id="count"></span>${btn("timer:90", icon("timer") + " Rest timer", "text")}</div><progress aria-label="Sets checked" max="${total(s)}" value="${completed(s)}"></progress>
  ${jenny ? "" : `<section class="moveTrack"><strong id="moveCount" role="status"></strong><div class="stamps">${s.moves.map((m,i)=>btn("jump:"+i, String(i+1))).join("")}</div></section>`}
- <details><summary>Warm-up & weight guide</summary><p>Start with 5–8 minutes of easy cardio and lighter practice sets. Log the weight per dumbbell or stack. For a fixed bar, log its total weight. For single-sided moves, record one set after both sides.</p>${btn("guide", "Progression guide", "text")}</details>
+ <details><summary>Warm-up & weight guide</summary><p>Start with 5–8 minutes of easy cardio and lighter practice sets. Entering set 1 fills the remaining sets automatically; edit any set to change it. Log the weight per dumbbell or stack. For a fixed bar, log its total weight. For single-sided moves, record one set after both sides.</p>${btn("guide", "Progression guide", "text")}</details>
  ${s.moves
    .map((m, j) => {
      const e = ex[m.id];
@@ -879,6 +935,65 @@ function distanceField() {
 function runHistory(h) {
   return `<details class="past"><summary>${date(h.end)} · ${h.label} · ${clock(h.seconds)}${h.km ? " · " + h.km + " km" : ""}</summary><p>${h.seconds === lengthOf(h.runId) ? "Completed" : "Finished early"} · ${clock(h.seconds)} of ${clock(lengthOf(h.runId))} including walks.</p><p>Planned · ${pattern(h.runId)}</p></details>`;
 }
+const classPresets = [
+  "HIIT",
+  "Spin",
+  "Boxing",
+  "Pilates",
+  "Yoga",
+  "Circuits",
+  "Hyrox",
+  "CrossFit",
+];
+function classHistory(h) {
+  return `<details class="past"><summary>${date(h.end)} · ${esc(h.label)} · Gym class${h.minutes ? " · " + h.minutes + " min" : ""}</summary><p>${h.index != null && plan[h.index] ? "Logged in place of " + plan[h.index][0] + "." : "Logged as an extra gym class."}${h.minutes ? " Duration: " + h.minutes + " min." : ""}</p>${h.notes ? `<p>${esc(h.notes)}</p>` : ""}${btn("removeClass:" + h.end, "Remove class", "text")}</details>`;
+}
+function classSheet() {
+  const baseDay = view === "weekly" ? plus(new Date(), weekOffset * 7) : focused;
+  const w = schedule(db, baseDay);
+  const defaultKey = dateKey(baseDay);
+  sheet(
+    "Log a gym class",
+    `<div class="classForm"><p>Track a class in your weekly plan instead of a scheduled workout, or add one on a rest day.</p>
+    <div class="classChips" role="group" aria-label="Quick class types">${classPresets.map((c) => btn("presetClass:" + c, c, "chip")).join("")}</div>
+    <label>Class name<input id="className" type="text" maxlength="60" placeholder="e.g. Spin, HIIT, Boxing, Pilates" autocomplete="off"></label>
+    <label>Day in plan<select id="classDay">${w.days
+      .map(({ day, key, index, match }) => {
+        const tag =
+          index === null
+            ? "Rest day"
+            : match
+              ? plan[index][0] + " (already logged)"
+              : "Replaces " + plan[index][0];
+        return `<option value="${key}" ${key === defaultKey ? "selected" : ""}>${dayName(day).slice(0, 3)} ${shortDate(day)} · ${tag}</option>`;
+      })
+      .join("")}</select></label>
+    <p id="classHint" role="status"></p>
+    <label>Duration in minutes (optional)<input id="classMins" type="number" min="1" max="300" step="1" inputmode="numeric" placeholder="e.g. 45"></label>
+    <label>Notes (optional)<input id="classNotes" type="text" maxlength="120" placeholder="Focus, intensity or coach"></label>
+    ${btn("saveClass", "Save gym class", "lime")} ${btn("close", "Cancel", "text")}</div>`,
+  );
+  const updateHint = () => {
+    const key = $("#classDay").value;
+    const slot = w.days.find((d) => d.key === key);
+    $("#classHint").textContent =
+      slot.index === null
+        ? "Counts as an extra gym class on this rest day."
+        : slot.match
+          ? `${plan[slot.index][0]} is already logged on this day. This class will appear alongside it.`
+          : `Replaces ${plan[slot.index][0]} and counts toward your weekly plan.`;
+  };
+  $("#classDay").onchange = updateHint;
+  $("#className").oninput = () => {
+    const val = $("#className").value.trim().toLowerCase();
+    $("#className").setCustomValidity("");
+    dialog.querySelectorAll(".chip").forEach((el) => {
+      el.setAttribute("aria-pressed", String(el.textContent.toLowerCase() === val));
+    });
+  };
+  updateHint();
+  $("#className").focus({ preventScroll: true });
+}
 function runAction(act, a) {
   const r = db.run;
   switch (act) {
@@ -995,7 +1110,9 @@ function historyView() {
       .map((s) =>
         s.runId
           ? runHistory(s)
-          : `<details class="past"><summary>${date(s.end)} · ${sessionName(s)} · ${completed(s)}/${total(s)} sets${!jenny && liftDone(s) ? " · ✓ Complete" : ""}</summary>${s.moves
+          : s.classId
+            ? classHistory(s)
+            : `<details class="past"><summary>${date(s.end)} · ${esc(sessionName(s))} · ${completed(s)}/${total(s)} sets${!jenny && liftDone(s) ? " · ✓ Complete" : ""}</summary>${s.moves
               .filter((m) => m.sets.some((x) => x.done))
               .map(
                 (m) =>
@@ -1131,9 +1248,21 @@ function syncCopyButtons() {
   });
 }
 main.oninput = ({ target: t }) => {
-  if (!t.dataset.field) return;
-  const [j, k] = t.closest(".set").dataset.pos.split(":");
-  db.active.moves[j].sets[k][t.dataset.field] = t.value;
+  if (!t.dataset.field || t.validity.badInput) return;
+  const [j, k] = t.closest(".set").dataset.pos.split(":").map(Number);
+  const field = t.dataset.field;
+  const sets = db.active.moves[j].sets;
+  const prev = sets[k][field];
+  sets[k][field] = t.value;
+  if (k === 0 && (t.value === "" || t.validity.valid)) {
+    sets.forEach((x, index) => {
+      if (!index || x.done) return;
+      if (x[field] !== "" && (prev === "" || x[field] !== prev)) return;
+      const input = main.querySelector(`[data-pos="${j}:${index}"] [data-field="${field}"]`);
+      if (!input || input.validity.badInput) return;
+      input.value = x[field] = t.value;
+    });
+  }
   syncCopyButtons();
   save();
 };
@@ -1275,6 +1404,86 @@ document.addEventListener("click", ({ target: t }) => {
     case "plan":
       pickSession();
       break;
+    case "addClass":
+      classSheet();
+      break;
+    case "presetClass": {
+      const input = $("#className");
+      if (!input) break;
+      input.value = a;
+      input.setCustomValidity("");
+      dialog.querySelectorAll(".chip").forEach((el) => {
+        el.setAttribute("aria-pressed", String(el.textContent === a));
+      });
+      break;
+    }
+    case "saveClass": {
+      const nameInput = $("#className");
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.setCustomValidity("Enter a class name.");
+        nameInput.reportValidity();
+        break;
+      }
+      const minsInput = $("#classMins");
+      if (minsInput.value && !minsInput.reportValidity()) break;
+      const dayKey = $("#classDay").value;
+      const targetDay = new Date(dayKey + "T12:00:00");
+      const w = schedule(db, targetDay);
+      const slot = w.days[weekday(targetDay)];
+      const replaces = slot.index !== null && !slot.match;
+      let end = dayKey === todayKey() ? Date.now() : +targetDay;
+      while (db.history.some((h) => h.end === end)) end++;
+      db.history.unshift({
+        classId: true,
+        label: name,
+        minutes: minsInput.value ? Math.round(minsInput.valueAsNumber) : null,
+        notes: $("#classNotes").value.trim(),
+        replacesDay: replaces ? dayKey : null,
+        index: replaces ? slot.index : null,
+        end,
+        moves: [],
+      });
+      db.history.sort((x, y) => y.end - x.end);
+      if (replaces && slot.index === db.next) {
+        db.next = (slot.index + 1) % plan.length;
+      }
+      const saved = save();
+      if (view === "home") {
+        focused = targetDay;
+        manual = false;
+      }
+      dialog.close();
+      render();
+      if (saved) {
+        notify(
+          replaces
+            ? `${name} logged in place of ${plan[slot.index][0]}.`
+            : `${name} logged in your plan.`,
+        );
+      }
+      break;
+    }
+    case "removeClass": {
+      const entry = db.history.find((h) => h.classId && String(h.end) === a);
+      if (!entry) break;
+      sheet(
+        "Remove gym class?",
+        `<p>Remove <strong>${esc(entry.label)}</strong> from ${date(entry.end)}?${entry.index != null && plan[entry.index] ? " " + plan[entry.index][0] + " will return to your weekly plan." : ""}</p>${btn("dropClass:" + a, "Remove class", "dark")} ${btn("close", "Cancel", "text")}`,
+      );
+      break;
+    }
+    case "dropClass": {
+      const idx = db.history.findIndex((h) => h.classId && String(h.end) === a);
+      if (idx !== -1) {
+        db.history.splice(idx, 1);
+        save();
+      }
+      dialog.close();
+      render();
+      notify("Gym class removed.");
+      break;
+    }
     case "guide":
       guide();
       break;
@@ -1526,6 +1735,13 @@ function pickSession() {
           "choice",
         ),
       )
-      .join("") + btn("guide", "Weekly schedule & recovery", "text"),
+      .join("") +
+      btn(
+        "addClass",
+        `<span><strong>Log a gym class</strong><small>Count a class instead of a scheduled workout</small></span>` +
+          icon("plus"),
+        "choice",
+      ) +
+      btn("guide", "Weekly schedule & recovery", "text"),
   );
 }

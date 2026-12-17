@@ -1190,6 +1190,8 @@ button {
 }
 .sessionLinks {
   padding-top: 7px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
 }
 .sessionLinks + .section {
   margin-top: 14px;
@@ -1711,6 +1713,8 @@ html:has(.timing) {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   border-top: 1px solid var(--line);
   padding-top: 6px;
 }
@@ -1925,3 +1929,67 @@ header { padding-top: env(safe-area-inset-top); }
   @keyframes stamp { from {transform: scale(.9)} to {transform:scale(1)} }
 }
 #toast { pointer-events: none; }
+.classChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+.chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d2d5cd;
+  background: #f6f7f4;
+  font-size: 14px;
+  font-weight: 600;
+}
+.chip:hover {
+  background: #ebeee7;
+}
+.chip[aria-pressed="true"] {
+  background: #171816;
+  border-color: #171816;
+  color: var(--lime);
+}
+.classForm label {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  font-weight: 650;
+}
+.classForm input,
+.classForm select {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 500;
+  border: 1px solid #c9cdc4;
+  border-radius: 10px;
+  background: white;
+  min-height: 48px;
+  padding: 10px 12px;
+}
+#classHint {
+  font-size: 14px;
+  margin: -4px 0 14px;
+  color: var(--muted);
+}
+.classSummary {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-top: 14px;
+}
+.classSummary .section {
+  margin: 0 0 8px;
+}
+.classSummary p {
+  font-size: 14px;
+  color: #484c45;
+  margin-top: 8px;
+}
+.classSummary strong {
+  display: inline;
+  font-size: inherit;
+}
